@@ -1,0 +1,104 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "/usr/bin/flatpak-spawn",
+      "args": [
+        "--host",
+        "/usr/bin/npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/naveen/AI-Workspace"
+      ],
+      "env": {},
+      "type": "stdio",
+      "active": false
+    },
+    "Jan Browser MCP": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "search-mcp-server@latest"
+      ],
+      "env": {
+        "BRIDGE_HOST": "127.0.0.1",
+        "BRIDGE_PORT": "17389"
+      },
+      "active": false,
+      "official": true
+    },
+    "browsermcp": {
+      "command": "npx",
+      "args": [
+        "@browsermcp/mcp"
+      ],
+      "env": {},
+      "active": false
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env": {},
+      "active": false
+    },
+    "serper": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "serper-search-scrape-mcp-server"
+      ],
+      "env": {
+        "SERPER_API_KEY": "YOUR_SERPER_API_KEY_HERE"
+      },
+      "active": false
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "env": {},
+      "active": false
+    },
+    "kiwix-wikipedia": {
+      "command": "/usr/bin/flatpak-spawn",
+      "args": [
+        "--host",
+        "/usr/bin/python3",
+        "/home/naveen/Projects/local-ai/scripts/kiwix_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "type": "stdio",
+      "active": true
+    },
+    "files": {
+      "command": "/usr/bin/flatpak-spawn",
+      "args": [
+        "--host",
+        "/usr/bin/python3",
+        "/home/naveen/Projects/local-ai/scripts/file_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1",
+        "AGENT_WORKSPACE": "/home/naveen/AI-Workspace"
+      },
+      "type": "stdio",
+      "active": true
+    }
+  },
+  "mcpSettings": {
+    "toolCallTimeoutSeconds": 60,
+    "baseRestartDelayMs": 1000,
+    "maxRestartDelayMs": 30000,
+    "backoffMultiplier": 2,
+    "enableSmartToolRouting": false,
+    "useLightweightRouterModel": false,
+    "routerModelProvider": "",
+    "routerModelId": "",
+    "maxToolOutputChars": 40000
+  }
+}
