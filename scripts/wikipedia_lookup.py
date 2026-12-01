@@ -499,15 +499,6 @@ def context_for(result, question="", budget=5600):
         parts.append("### Introduction\n" + intro[:1500])
 
     sections = [s for s in result.get("sections", []) if not is_boilerplate(s["title"])]
-    if sections:
-        outline = []
-        for section in sections:
-            indent = "  " * max(0, section["level"] - 2)
-            outline.append(f"{indent}- {section['title']}")
-        parts.append(
-            f"### Article sections ({len(sections)} headings)\n" + "\n".join(outline)
-        )
-
     words = set(re.findall(r"[a-z0-9]+", (question or "").lower())) - STOPWORDS
     scored = []
     for section in sections:
@@ -525,6 +516,17 @@ def context_for(result, question="", budget=5600):
         body = (section.get("text") or "").strip()
         if body:
             parts.append(f"### {'#' * (section['level'] - 2)} {section['title']}\n{body}")
+
+    # Keep the outline last: it can be long, and a tight budget should drop
+    # headings before it drops the section text that actually answers the query.
+    if sections:
+        outline = []
+        for section in sections:
+            indent = "  " * max(0, section["level"] - 2)
+            outline.append(f"{indent}- {section['title']}")
+        parts.append(
+            f"### Article sections ({len(sections)} headings)\n" + "\n".join(outline)
+        )
 
     context = "\n\n".join(parts)
     return context[:budget]

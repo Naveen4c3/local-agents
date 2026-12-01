@@ -13,6 +13,7 @@ endpoint, so it works the same in Jan and in `ai chat`.
 import json
 import re
 import sys
+import time
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -36,6 +37,16 @@ COMMANDS = {
 # desktop agent can actually use the web search it advertises. Everything
 # else (MCP file tools, RAG, etc.) remains slash-command only.
 WEB_TOOLS = {"web_search", "web_fetch"}
+
+# Only offer web tools to the model when the message actually wants live
+# information. Otherwise the schema tokens and a possible extra tool round
+# trip are pure waste on a 2-core box.
+WEB_HINT = re.compile(
+    r"https?://|\b(search|look\s*up|google|latest|news|today|current(ly)?|"
+    r"price|weather|score|release|browse|website|online|who\s+won|"
+    r"when\s+did|how\s+much|stock)\b",
+    re.I,
+)
 
 HOP_HEADERS = {
     "host", "content-length", "transfer-encoding", "connection",
@@ -212,6 +223,59 @@ def ask_model(system, user, model, temperature=0.2, max_tokens=None):
     return (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
 
 
+def stream_model(system, user, model, emit, temperature=0.3, max_tokens=600):
+    """Stream tokens to emit() as Ollama generates them; return the full text.
+
+    Uses Ollama's native /api/chat so we can also set keep_alive and read the
+    prompt_eval / eval timing from the final NDJSON object.
+    """
+    payload = {
+        "model": model,
+        "stream": True,
+        "keep_alive": "10m",
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "options": {"temperature": temperature, "num_predict": max_tokens},
+    }
+    parts = []
+    connection = HTTPConnection(*UPSTREAM, timeout=900)
+    try:
+        connection.request(
+            "POST", "/api/chat",
+            body=json.dumps(payload),
+            headers={"Content-Type": "application/json", "Accept-Encoding": "identity"},
+        )
+        response = connection.getresponse()
+        if response.status != 200:
+            emit(f"Model error {response.status}: {response.read().decode()[:300]}")
+            return ""
+        for line in response:
+            if not line.strip():
+                continue
+            obj = json.loads(line)
+            piece = (obj.get("message") or {}).get("content") or ""
+            if piece:
+                parts.append(piece)
+                emit(piece)
+            if obj.get("done"):
+                prompt_eval = obj.get("prompt_eval_count", 0)
+                prompt_time = obj.get("prompt_eval_duration", 1) / 1e9
+                gen_count = obj.get("eval_count", 0)
+                gen_time = obj.get("eval_duration", 1) / 1e9
+                sys.stderr.write(
+                    f"model: prompt {prompt_eval} tok in {prompt_time:.1f}s | "
+                    f"gen {gen_count} tok in {gen_time:.1f}s "
+                    f"({gen_count / max(gen_time, 1e-9):.1f} tok/s)\n"
+                )
+                sys.stderr.flush()
+                break
+    finally:
+        connection.close()
+    return "".join(parts)
+
+
 def file_action(command, info):
     """Run /read, /ls, /find, /info and /mkdir deterministically."""
     import fnmatch
@@ -277,36 +341,41 @@ def wiki_structure_question(text):
     return bool(WIKI_STRUCTURE_WORDS.search(text or ""))
 
 
-def wiki_answer(info, model):
-    """Search the offline archive here, then let the model summarise it."""
+WIKI_BUDGET = 3200    # chars of article sent to the model (was ~5600)
+ANSWER_TOKENS = 600   # was 900
+WEB_COUNT = 4
+WEB_FETCH = 0         # 0 = skip the extra page fetch; snippets are usually enough
+
+WIKI_SYSTEM = (
+    "You answer questions using the offline Wikipedia excerpts in the user "
+    "message. Start with a direct one or two sentence answer, then add the key "
+    "names, dates and numbers from the excerpts. Use short paragraphs and "
+    "bullet points when listing things. Keep it under about 250 words. "
+    "Do not invent facts; if something is missing, say so briefly. "
+    "Do not write a Source line."
+)
+
+
+def wiki_answer(info, model, emit):
+    """Search the offline archive, then stream the model's summary."""
     import wikipedia_lookup
 
     topic = (info.get("topic") or info.get("query") or "").strip()
     question = (info.get("question") or "").strip()
     if not topic:
-        return "Give me a topic after /wiki, for example `/wiki linux`."
+        return emit("Give me a topic after /wiki, for example `/wiki linux`.")
     try:
         data = wikipedia_lookup.lookup(topic)
     except Exception as exc:
-        return f"Wikipedia lookup failed: {exc}"
+        return emit(f"Wikipedia lookup failed: {exc}")
     results = data.get("results") or []
     if not results:
-        return "No matching Wikipedia article was found."
+        return emit("No matching Wikipedia article was found.")
     result = results[0]
     asked = question or topic
-    context = wikipedia_lookup.context_for(result, asked)
-    answer = ask_model(
-        "You answer questions using the offline Wikipedia excerpts in the user "
-        "message. Write a useful, detailed Markdown answer: start with a direct "
-        "one or two sentence answer, then add the important details, names, "
-        "dates, numbers and examples found in the excerpts. Use short "
-        "paragraphs and bullet points when listing things. Do not invent facts "
-        "that are not in the excerpts; if something is missing, say so briefly.",
-        f"Question: {asked}\n\n{context}",
-        model,
-        temperature=0.3,
-        max_tokens=900,
-    )
+    context = wikipedia_lookup.context_for(result, asked, budget=WIKI_BUDGET)
+    stream_model(WIKI_SYSTEM, f"Question: {asked}\n\n{context}", model, emit,
+                 max_tokens=ANSWER_TOKENS)
 
     sections = [
         section for section in result.get("sections", [])
@@ -324,54 +393,43 @@ def wiki_answer(info, model):
         for section in sections:
             indent = "  " * max(0, section["level"] - 2)
             bullets.append(f"{indent}- {section['title']}")
-        answer = (
-            answer.rstrip()
-            + f"\n\n**Sections in the article ({len(sections)}):**\n"
+        emit(
+            f"\n\n**Sections in the article ({len(sections)}):**\n"
             + "\n".join(bullets)
         )
-
-    cleaned = re.sub(r"(?i)\bsource:\s*\S+", "", answer).strip()
-    cleaned = re.sub(r"(?i)^(?:answer|response)\s*:\s*", "", cleaned).strip()
-    return (cleaned or context) + "\n\nSource: " + result["url"]
+    emit("\n\nSource: " + result["url"])
 
 
-def web_answer(info, model):
-    """Search the live web (keyless Exa MCP), then let the model summarise it."""
-    import time
+def web_answer(info, model, emit):
+    """Search the live web (keyless Exa MCP), then stream the model's summary."""
     import web_search
 
     query = (info.get("query") or "").strip()
     if not query:
-        return USAGE["web"]
+        return emit(USAGE["web"])
     try:
-        data = web_search.lookup(query, count=5, fetch_count=1)
+        data = web_search.lookup(query, count=WEB_COUNT, fetch_count=WEB_FETCH)
     except Exception as exc:
-        return f"Web search failed: {exc}"
+        return emit(f"Web search failed: {exc}")
     if not data.get("results"):
-        return f"No web results found for: {query}"
+        return emit(f"No web results found for: {query}")
 
     context = web_search.context_for(data)
-    today = time.strftime("%Y-%m-%d")
-    answer = ask_model(
-        "You answer questions using live web search results included in the "
-        f"user message. Today is {today}. Write a useful Markdown answer: give "
-        "a direct answer first, then the important details, names, dates and "
-        "numbers found in the results. Use only facts from those results; if "
-        "something is missing, say so briefly. Cite sources inline as "
-        "[short title](URL) right after the claims they support. Never invent "
-        "a URL.",
-        f"Question: {query}\n\n{context}",
-        model,
-        temperature=0.3,
-        max_tokens=900,
-    )
+    stream_model(
+        "You answer questions using the live web results in the user message. "
+        f"Today is {time.strftime('%Y-%m-%d')}. Give a direct answer first, then "
+        "the key details, under about 250 words. Use only facts from the results. "
+        "Cite inline as [short title](URL). Never invent a URL. "
+        "Do not write a Sources list.",
+        f"Question: {query}\n\n{context}", model, emit, max_tokens=ANSWER_TOKENS)
 
     sources = data.get("sources") or []
     if sources:
-        answer = answer.rstrip() + "\n\nSources:\n" + "\n".join(
-            f"- [{source['title']}]({source['url']})" for source in sources[:6]
+        emit(
+            "\n\nSources:\n"
+            + "\n".join(f"- [{source['title']}]({source['url']})"
+                        for source in sources[:6])
         )
-    return answer.strip()
 
 
 USAGE = {
@@ -398,10 +456,6 @@ def run_internal(info, model):
         return USAGE[command]
     if command == "write" and not info.get("request"):
         return USAGE["write"]
-    if command == "wiki":
-        return wiki_answer(info, model)
-    if command == "web":
-        return web_answer(info, model)
     if command in ("read", "ls", "find", "info", "mkdir"):
         return file_action(command, info)
 
@@ -453,6 +507,15 @@ def run_internal(info, model):
         f"({len(current.splitlines())} -> {len(code.splitlines())} lines). "
         f"Backup: `{path}.bak`."
     )
+
+
+def run_command(info, model, emit):
+    """Dispatch a slash command, streaming /wiki and /web, buffering the rest."""
+    if info["command"] == "wiki":
+        return wiki_answer(info, model, emit)
+    if info["command"] == "web":
+        return web_answer(info, model, emit)
+    emit(run_internal(info, model))
 
 
 def directive_for(info, round_number, messages=()):
@@ -543,6 +606,7 @@ def filter_payload(raw):
     messages = body.get("messages") or []
     index = last_user_index(messages)
     info = parse_command(message_text(messages[index])) if index >= 0 else None
+    user_text = message_text(messages[index]) if index >= 0 else ""
     allowed = ()
     if info:
         steps = COMMANDS[info["command"]]
@@ -558,6 +622,13 @@ def filter_payload(raw):
         if message.get("role") == "system"
     ).lower()
     title_request = "title" in system_text
+    # "title" alone is too broad (a normal chat persona can contain it), so
+    # only cap max_tokens when the system prompt clearly asks for a title.
+    title_generation = bool(re.search(
+        r"(?:generate|create|write|suggest)\s+(?:a\s+|the\s+)?(?:short\s+)?title"
+        r"|conversation\s+title|title\s+for\s+(?:this|the)\s+(?:chat|conversation)",
+        system_text,
+    ))
 
     tools = body.get("tools") or []
     if isinstance(tools, list):
@@ -567,8 +638,9 @@ def filter_payload(raw):
                 if isinstance(tool, dict)
                 and tool.get("function", {}).get("name") in allowed
             ]
-        elif title_request:
-            kept = []  # never let title generation trigger a web call
+        elif title_request or rounds_after(messages, index) >= 2 \
+                or not WEB_HINT.search(user_text):
+            kept = []  # no web schemas unless live info is wanted; no tool loops
         else:
             kept = [
                 tool for tool in tools
@@ -581,6 +653,8 @@ def filter_payload(raw):
         else:
             body["tools"] = kept
             body["tool_choice"] = "required" if info else "auto"
+    if title_generation:
+        body["max_tokens"] = min(body.get("max_tokens") or 32, 32)
     return json.dumps(body).encode(), (info or {}).get("command"), allowed
 
 
@@ -646,6 +720,43 @@ class Proxy(BaseHTTPRequestHandler):
         self.wfile.write(b"0\r\n\r\n")
         self.wfile.flush()
 
+    def _stream_command(self, info, model):
+        """Stream a slash-command answer as OpenAI chat-completion chunks."""
+        base = {
+            "id": "chatcmpl-gate",
+            "object": "chat.completion.chunk",
+            "created": int(time.time()),
+            "model": model,
+        }
+
+        def frame(delta, finish=None):
+            data = ("data: " + json.dumps({
+                **base,
+                "choices": [{"index": 0, "delta": delta, "finish_reason": finish}],
+            }) + "\n\n").encode()
+            self.wfile.write(f"{len(data):X}\r\n".encode() + data + b"\r\n")
+            self.wfile.flush()
+
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Transfer-Encoding", "chunked")
+        self.end_headers()
+        try:
+            frame({"role": "assistant", "content": ""})
+            try:
+                run_command(info, model, lambda text: frame({"content": text}))
+            except (BrokenPipeError, ConnectionResetError):
+                raise
+            except Exception as exc:
+                frame({"content": f"\n\nError: {exc}"})
+            frame({}, "stop")
+            done = b"data: [DONE]\n\n"
+            self.wfile.write(f"{len(done):X}\r\n".encode() + done + b"\r\n0\r\n\r\n")
+            self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
     def _forward(self):
         raw = self._read_body()
         command = None
@@ -671,9 +782,23 @@ class Proxy(BaseHTTPRequestHandler):
                     model = parsed.get("model", "")
                     sys.stderr.write(f"tool-gate /{info['command']} handled internally\n")
                     sys.stderr.flush()
-                    self._respond_text(run_internal(info, model), model, bool(parsed.get("stream")))
+                    if parsed.get("stream"):
+                        self._stream_command(info, model)
+                    else:
+                        parts = []
+                        run_command(info, model, parts.append)
+                        self._respond_text("".join(parts), model, False)
                     return
             raw, command, allowed = filter_payload(raw)
+            try:
+                probe = json.loads(raw)
+            except Exception:
+                probe = {}
+            has_tools = isinstance(probe, dict) and bool(probe.get("tools"))
+            sys.stderr.write(
+                f"chat bytes={len(raw)} tools={'yes' if has_tools else 'no'}\n"
+            )
+            sys.stderr.flush()
         headers = {
             key: value for key, value in self.headers.items()
             if key.lower() not in HOP_HEADERS
@@ -704,7 +829,7 @@ class Proxy(BaseHTTPRequestHandler):
         self.end_headers()
         try:
             while True:
-                chunk = response.read(2048)
+                chunk = response.read1(65536)
                 if not chunk:
                     break
                 self.wfile.write(f"{len(chunk):X}\r\n".encode() + chunk + b"\r\n")
