@@ -1,0 +1,4780 @@
+{
+  "meta": {
+    "project": "local-ai",
+    "title": "Local AI Toolkit — Codebase Knowledge Graph",
+    "generated_by": "knowledge-graph/build_graph.py",
+    "node_count": 198,
+    "edge_count": 474,
+    "layers": [
+      "system",
+      "module",
+      "code"
+    ],
+    "kinds": [
+      "class",
+      "config",
+      "constant",
+      "doc",
+      "external",
+      "feature",
+      "file",
+      "function",
+      "model",
+      "port",
+      "service"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "class:wikipedia_lookup.ArticleParser",
+      "label": "ArticleParser",
+      "kind": "class",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 61,
+      "description": "Collect article prose and headings as (kind, text, anchor) blocks.",
+      "degree": 7
+    },
+    {
+      "id": "class:web_search.McpError",
+      "label": "McpError",
+      "kind": "class",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 38,
+      "description": "Class in web_search.py.",
+      "degree": 4
+    },
+    {
+      "id": "class:web_search.McpSession",
+      "label": "McpSession",
+      "kind": "class",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 42,
+      "description": "Minimal MCP Streamable-HTTP client (initialize + tools/call).",
+      "degree": 9
+    },
+    {
+      "id": "class:tool_gate_proxy.Proxy",
+      "label": "Proxy",
+      "kind": "class",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 688,
+      "description": "Class in tool_gate_proxy.py.",
+      "degree": 8
+    },
+    {
+      "id": "const:tool_gate_proxy.ANSWER_TOKENS",
+      "label": "ANSWER_TOKENS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 364,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 3
+    },
+    {
+      "id": "const:wikipedia_lookup.ARCHIVE",
+      "label": "ARCHIVE",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 17,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:wikipedia_lookup.BASE",
+      "label": "BASE",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 19,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 4
+    },
+    {
+      "id": "const:wikipedia_lookup.BOILERPLATE_SECTIONS",
+      "label": "BOILERPLATE_SECTIONS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 24,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.COMMANDS",
+      "label": "COMMANDS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 25,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 3
+    },
+    {
+      "id": "const:wikipedia_lookup.CONTENT",
+      "label": "CONTENT",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 18,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 3
+    },
+    {
+      "id": "const:wikipedia_lookup.EXCERPT_CHARS",
+      "label": "EXCERPT_CHARS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 20,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 3
+    },
+    {
+      "id": "const:tool_gate_proxy.FILE_PATTERN",
+      "label": "FILE_PATTERN",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 57,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:file_mcp_server.HANDLERS",
+      "label": "HANDLERS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 225,
+      "description": "Module constant in file_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.HOP_HEADERS",
+      "label": "HOP_HEADERS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 52,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.LISTEN",
+      "label": "LISTEN",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 21,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:wikipedia_lookup.LOW_VALUE_TITLES",
+      "label": "LOW_VALUE_TITLES",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 31,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:file_mcp_server.MAX_FIND",
+      "label": "MAX_FIND",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 21,
+      "description": "Module constant in file_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:file_mcp_server.MAX_READ",
+      "label": "MAX_READ",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 20,
+      "description": "Module constant in file_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:wikipedia_lookup.MAX_RESULTS",
+      "label": "MAX_RESULTS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 21,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:web_search.MCP_URL",
+      "label": "MCP_URL",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 30,
+      "description": "Module constant in web_search.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:file_mcp_server.PROTOCOL_VERSION",
+      "label": "PROTOCOL_VERSION",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 18,
+      "description": "Module constant in file_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:kiwix_mcp_server.PROTOCOL_VERSION",
+      "label": "PROTOCOL_VERSION",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/kiwix_mcp_server.py",
+      "line": 11,
+      "description": "Module constant in kiwix_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:file_mcp_server.ROOT",
+      "label": "ROOT",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 19,
+      "description": "Module constant in file_mcp_server.py.",
+      "degree": 3
+    },
+    {
+      "id": "const:file_mcp_server.SERVER_INFO",
+      "label": "SERVER_INFO",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 17,
+      "description": "Module constant in file_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:kiwix_mcp_server.SERVER_INFO",
+      "label": "SERVER_INFO",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/kiwix_mcp_server.py",
+      "line": 10,
+      "description": "Module constant in kiwix_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:wikipedia_lookup.SKIP_CLASSES",
+      "label": "SKIP_CLASSES",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 54,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:wikipedia_lookup.SKIP_TAGS",
+      "label": "SKIP_TAGS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 52,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:wikipedia_lookup.STOPWORDS",
+      "label": "STOPWORDS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 41,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:web_search.TIMEOUT",
+      "label": "TIMEOUT",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 31,
+      "description": "Module constant in web_search.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:file_mcp_server.TOOLS",
+      "label": "TOOLS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 150,
+      "description": "Module constant in file_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:web_search.UA",
+      "label": "UA",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 32,
+      "description": "Module constant in web_search.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.UPSTREAM",
+      "label": "UPSTREAM",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 22,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 6
+    },
+    {
+      "id": "const:tool_gate_proxy.USAGE",
+      "label": "USAGE",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 454,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 3
+    },
+    {
+      "id": "const:wikipedia_lookup.VOID_TAGS",
+      "label": "VOID_TAGS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 51,
+      "description": "Module constant in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.WEB_COUNT",
+      "label": "WEB_COUNT",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 365,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.WEB_FETCH",
+      "label": "WEB_FETCH",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 366,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.WEB_HINT",
+      "label": "WEB_HINT",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 45,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.WEB_TOOLS",
+      "label": "WEB_TOOLS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 40,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.WIKI_BUDGET",
+      "label": "WIKI_BUDGET",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 363,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.WIKI_STRUCTURE_WORDS",
+      "label": "WIKI_STRUCTURE_WORDS",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 351,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "const:tool_gate_proxy.WIKI_SYSTEM",
+      "label": "WIKI_SYSTEM",
+      "kind": "constant",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 368,
+      "description": "Module constant in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:wikipedia_lookup.ArticleParser.__init__",
+      "label": "ArticleParser.__init__",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 64,
+      "description": "Function in wikipedia_lookup.py.",
+      "degree": 1
+    },
+    {
+      "id": "fn:wikipedia_lookup.ArticleParser._flush",
+      "label": "ArticleParser._flush",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 75,
+      "description": "Function in wikipedia_lookup.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:wikipedia_lookup.ArticleParser.handle_data",
+      "label": "ArticleParser.handle_data",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 122,
+      "description": "Function in wikipedia_lookup.py.",
+      "degree": 1
+    },
+    {
+      "id": "fn:wikipedia_lookup.ArticleParser.handle_endtag",
+      "label": "ArticleParser.handle_endtag",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 111,
+      "description": "Function in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:wikipedia_lookup.ArticleParser.handle_starttag",
+      "label": "ArticleParser.handle_starttag",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 84,
+      "description": "Function in wikipedia_lookup.py.",
+      "degree": 5
+    },
+    {
+      "id": "fn:web_search.McpSession.__enter__",
+      "label": "McpSession.__enter__",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 163,
+      "description": "Function in web_search.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:web_search.McpSession.__exit__",
+      "label": "McpSession.__exit__",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 167,
+      "description": "Function in web_search.py.",
+      "degree": 1
+    },
+    {
+      "id": "fn:web_search.McpSession.__init__",
+      "label": "McpSession.__init__",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 45,
+      "description": "Function in web_search.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:web_search.McpSession._parse_sse",
+      "label": "McpSession._parse_sse",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 108,
+      "description": "Function in web_search.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:web_search.McpSession._post",
+      "label": "McpSession._post",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 53,
+      "description": "JSON-RPC POST with keep-alive, session id, retry and SSE/JSON decoding.",
+      "degree": 7
+    },
+    {
+      "id": "fn:web_search.McpSession.call",
+      "label": "McpSession.call",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 146,
+      "description": "Calls an MCP tool and returns its text content.",
+      "degree": 5
+    },
+    {
+      "id": "fn:web_search.McpSession.initialize",
+      "label": "McpSession.initialize",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 129,
+      "description": "MCP initialize + notifications/initialized handshake.",
+      "degree": 4
+    },
+    {
+      "id": "fn:tool_gate_proxy.Proxy._forward",
+      "label": "Proxy._forward",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 788,
+      "description": "Reads the body, handles a first-round slash command internally, otherwise filters tools and streams the upstream Ollama response.",
+      "degree": 15
+    },
+    {
+      "id": "fn:tool_gate_proxy.Proxy._read_body",
+      "label": "Proxy._read_body",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 695,
+      "description": "Function in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:tool_gate_proxy.Proxy._respond_text",
+      "label": "Proxy._respond_text",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 707,
+      "description": "Returns a complete non-streaming OpenAI chat-completion object.",
+      "degree": 3
+    },
+    {
+      "id": "fn:tool_gate_proxy.Proxy._send",
+      "label": "Proxy._send",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 699,
+      "description": "Function in tool_gate_proxy.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:tool_gate_proxy.Proxy._stream_command",
+      "label": "Proxy._stream_command",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 751,
+      "description": "Wraps a slash-command answer in OpenAI SSE chunks.",
+      "degree": 3
+    },
+    {
+      "id": "fn:tool_gate_proxy.Proxy.do_OPTIONS",
+      "label": "Proxy.do_OPTIONS",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 880,
+      "description": "Function in tool_gate_proxy.py.",
+      "degree": 1
+    },
+    {
+      "id": "fn:tool_gate_proxy.Proxy.log_message",
+      "label": "Proxy.log_message",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 692,
+      "description": "Function in tool_gate_proxy.py.",
+      "degree": 1
+    },
+    {
+      "id": "fn:web_search._call",
+      "label": "_call()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 218,
+      "description": "Reuses one initialised Exa MCP session; resets it once on failure.",
+      "degree": 4
+    },
+    {
+      "id": "fn:web_search._content_text",
+      "label": "_content_text()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 171,
+      "description": "Function in web_search.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:web_search._sources",
+      "label": "_sources()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 284,
+      "description": "Deduplicates result and fetched-page URLs into sources.",
+      "degree": 2
+    },
+    {
+      "id": "fn:web_search._split_results",
+      "label": "_split_results()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 179,
+      "description": "Parses Exa's Title/URL/Published/Highlights text blocks.",
+      "degree": 2
+    },
+    {
+      "id": "fn:tool_gate_proxy.add_directive",
+      "label": "add_directive()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 608,
+      "description": "Appends a directive to the system message, creating one if absent.",
+      "degree": 2
+    },
+    {
+      "id": "fn:tool_gate_proxy.ask_model",
+      "label": "ask_model()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 202,
+      "description": "Non-streaming Ollama /v1/chat/completions call used for file generation.",
+      "degree": 4
+    },
+    {
+      "id": "fn:ai-switch.ask_raw",
+      "label": "ask_raw()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 277,
+      "description": "POSTs an OpenAI-shaped request to the proxy on :11435.",
+      "degree": 5
+    },
+    {
+      "id": "fn:wikipedia_lookup.build_result",
+      "label": "build_result()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 397,
+      "description": "Parses HTML into markdown text, intro, sections and images.",
+      "degree": 8
+    },
+    {
+      "id": "fn:file_mcp_server.call_tool",
+      "label": "call_tool()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 236,
+      "description": "Dispatches an MCP tool name to its HANDLERS entry, wrapping errors.",
+      "degree": 4
+    },
+    {
+      "id": "fn:kiwix_mcp_server.call_tool",
+      "label": "call_tool()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/kiwix_mcp_server.py",
+      "line": 18,
+      "description": "Runs search_wikipedia via wikipedia_lookup.lookup and formats Markdown.",
+      "degree": 4
+    },
+    {
+      "id": "fn:wikipedia_lookup.clean_query",
+      "label": "clean_query()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 160,
+      "description": "Strip question phrasing so the search sees the topic, not the question.",
+      "degree": 2
+    },
+    {
+      "id": "fn:ai-switch.cmd_ask",
+      "label": "cmd_ask()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 304,
+      "description": "Starts the stack, sends one request through the proxy and keeps it running.",
+      "degree": 4
+    },
+    {
+      "id": "fn:ai-switch.cmd_chat",
+      "label": "cmd_chat()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 330,
+      "description": "Interactive loop over the proxy; /off exits and shuts down.",
+      "degree": 6
+    },
+    {
+      "id": "fn:ai-switch.cmd_off",
+      "label": "cmd_off()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 217,
+      "description": "Unloads all models, stops kiwix, the proxy and Ollama.",
+      "degree": 9
+    },
+    {
+      "id": "fn:ai-switch.cmd_on",
+      "label": "cmd_on()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 160,
+      "description": "Starts ollama.service, ollama-tool-gate.service, kiwix and preloads the model.",
+      "degree": 12
+    },
+    {
+      "id": "fn:ai-switch.cmd_once",
+      "label": "cmd_once()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 312,
+      "description": "Starts the stack, sends one request, then shuts everything down.",
+      "degree": 5
+    },
+    {
+      "id": "fn:ai-switch.cmd_status",
+      "label": "cmd_status()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 241,
+      "description": "Shows unit states, ports, loaded models, process RSS and free RAM.",
+      "degree": 8
+    },
+    {
+      "id": "fn:web_search.context_for",
+      "label": "context_for()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 300,
+      "description": "Builds a budgeted Markdown context of results and fetched pages.",
+      "degree": 3
+    },
+    {
+      "id": "fn:wikipedia_lookup.context_for",
+      "label": "context_for()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 504,
+      "description": "Composes intro + best-matching sections + outline within a character budget.",
+      "degree": 4
+    },
+    {
+      "id": "fn:ai-switch.die",
+      "label": "die()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 36,
+      "description": "Shell function in ai-switch.sh.",
+      "degree": 1
+    },
+    {
+      "id": "fn:wikipedia_lookup.direct_article",
+      "label": "direct_article()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 266,
+      "description": "Exact-title fetch that follows HTTP and meta-refresh redirects, keeping #fragment.",
+      "degree": 7
+    },
+    {
+      "id": "fn:tool_gate_proxy.directive_for",
+      "label": "directive_for()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 548,
+      "description": "Builds the system-prompt directive for each tool round of the fallback path.",
+      "degree": 3
+    },
+    {
+      "id": "fn:file_mcp_server.do_edit",
+      "label": "do_edit()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 81,
+      "description": "Copies the old file to .bak, then writes the complete new content.",
+      "degree": 5
+    },
+    {
+      "id": "fn:file_mcp_server.do_find",
+      "label": "do_find()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 113,
+      "description": "Function in file_mcp_server.py.",
+      "degree": 4
+    },
+    {
+      "id": "fn:file_mcp_server.do_info",
+      "label": "do_info()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 131,
+      "description": "Function in file_mcp_server.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:file_mcp_server.do_ls",
+      "label": "do_ls()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 99,
+      "description": "Function in file_mcp_server.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:file_mcp_server.do_mkdir",
+      "label": "do_mkdir()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 144,
+      "description": "Function in file_mcp_server.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:file_mcp_server.do_read",
+      "label": "do_read()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 60,
+      "description": "Function in file_mcp_server.py.",
+      "degree": 5
+    },
+    {
+      "id": "fn:file_mcp_server.do_write",
+      "label": "do_write()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 71,
+      "description": "Writes generated content, creating parent directories.",
+      "degree": 6
+    },
+    {
+      "id": "fn:tool_gate_proxy.drop_echoed_header",
+      "label": "drop_echoed_header()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 176,
+      "description": "Removes a leading filename/header line the model echoed.",
+      "degree": 2
+    },
+    {
+      "id": "fn:wikipedia_lookup.ensure_server",
+      "label": "ensure_server()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 132,
+      "description": "Probes :8181 and starts kiwix-serve with the ZIM archive if needed.",
+      "degree": 7
+    },
+    {
+      "id": "fn:tool_gate_proxy.extract_code",
+      "label": "extract_code()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 163,
+      "description": "Pulls the first fenced block out of a model reply.",
+      "degree": 2
+    },
+    {
+      "id": "fn:web_search.fetch",
+      "label": "fetch()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 243,
+      "description": "Calls web_fetch_exa and parses page blocks.",
+      "degree": 4
+    },
+    {
+      "id": "fn:wikipedia_lookup.fetch",
+      "label": "fetch()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 127,
+      "description": "Function in wikipedia_lookup.py.",
+      "degree": 4
+    },
+    {
+      "id": "fn:tool_gate_proxy.file_action",
+      "label": "file_action()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 298,
+      "description": "Implements /read, /ls, /find, /info and /mkdir directly on the workspace.",
+      "degree": 8
+    },
+    {
+      "id": "fn:tool_gate_proxy.filter_payload",
+      "label": "filter_payload()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 626,
+      "description": "Rewrites the request's tools: keeps only the allowed slash-command tool, or web_search/web_fetch for live-info chat, or nothing.",
+      "degree": 14
+    },
+    {
+      "id": "fn:ai-switch.find_zim",
+      "label": "find_zim()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 90,
+      "description": "Returns AI_ZIM or the first *.zim under ~/Downloads/Wikipedia.",
+      "degree": 3
+    },
+    {
+      "id": "fn:file_mcp_server.handle",
+      "label": "handle()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 246,
+      "description": "JSON-RPC initialize/ping/tools.list/tools.call dispatcher.",
+      "degree": 6
+    },
+    {
+      "id": "fn:kiwix_mcp_server.handle",
+      "label": "handle()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/kiwix_mcp_server.py",
+      "line": 41,
+      "description": "JSON-RPC initialize/ping/tools.list/tools.call dispatcher.",
+      "degree": 5
+    },
+    {
+      "id": "fn:wikipedia_lookup.is_boilerplate",
+      "label": "is_boilerplate()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 393,
+      "description": "True for navigation-only sections (references, see also, ...).",
+      "degree": 5
+    },
+    {
+      "id": "fn:ai-switch.jan_running",
+      "label": "jan_running()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 63,
+      "description": "Detects Jan by process name or systemd scope.",
+      "degree": 2
+    },
+    {
+      "id": "fn:ai-switch.kiwix_up",
+      "label": "kiwix_up()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 59,
+      "description": "Shell function in ai-switch.sh.",
+      "degree": 3
+    },
+    {
+      "id": "fn:tool_gate_proxy.language_of",
+      "label": "language_of()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 191,
+      "description": "Maps a file extension to a Markdown fence language.",
+      "degree": 2
+    },
+    {
+      "id": "fn:tool_gate_proxy.last_tool_content",
+      "label": "last_tool_content()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 145,
+      "description": "Function in tool_gate_proxy.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:tool_gate_proxy.last_user_index",
+      "label": "last_user_index()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 72,
+      "description": "Function in tool_gate_proxy.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:web_search.lookup",
+      "label": "lookup()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 270,
+      "description": "search (+ optional fetch) then builds a deduplicated sources list.",
+      "degree": 6
+    },
+    {
+      "id": "fn:wikipedia_lookup.lookup#499",
+      "label": "lookup() (cached)",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 499,
+      "description": "Cached orchestration: ensure server → candidates → direct fetch → search → rank → build.",
+      "degree": 6
+    },
+    {
+      "id": "fn:wikipedia_lookup.lookup",
+      "label": "lookup() (impl)",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 447,
+      "description": "Cached orchestration: ensure server → candidates → direct fetch → search → rank → build.",
+      "degree": 12
+    },
+    {
+      "id": "fn:file_mcp_server.main",
+      "label": "main()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 281,
+      "description": "Function in file_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:kiwix_mcp_server.main",
+      "label": "main()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/kiwix_mcp_server.py",
+      "line": 92,
+      "description": "Function in kiwix_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:tool_gate_proxy.main",
+      "label": "main()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 889,
+      "description": "Function in tool_gate_proxy.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:web_search.main",
+      "label": "main()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 322,
+      "description": "Function in web_search.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:wikipedia_lookup.main",
+      "label": "main()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 545,
+      "description": "Function in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:tool_gate_proxy.message_text",
+      "label": "message_text()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 60,
+      "description": "Function in tool_gate_proxy.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:wikipedia_lookup.meta_redirect",
+      "label": "meta_redirect()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 254,
+      "description": "Function in wikipedia_lookup.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:ai-switch.model_loaded",
+      "label": "model_loaded()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 77,
+      "description": "Checks /api/ps for the configured model.",
+      "degree": 3
+    },
+    {
+      "id": "fn:wikipedia_lookup.normalize",
+      "label": "normalize()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 154,
+      "description": "Function in wikipedia_lookup.py.",
+      "degree": 5
+    },
+    {
+      "id": "fn:ai-switch.ollama_up",
+      "label": "ollama_up()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 51,
+      "description": "Shell function in ai-switch.sh.",
+      "degree": 2
+    },
+    {
+      "id": "fn:ai-switch.out",
+      "label": "out()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 35,
+      "description": "Shell function in ai-switch.sh.",
+      "degree": 1
+    },
+    {
+      "id": "fn:tool_gate_proxy.parse_command",
+      "label": "parse_command()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 79,
+      "description": "Splits `/cmd args` into an info dict; aliases /search to /web.",
+      "degree": 14
+    },
+    {
+      "id": "fn:ai-switch.port_open",
+      "label": "port_open()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 38,
+      "description": "Shell function in ai-switch.sh.",
+      "degree": 3
+    },
+    {
+      "id": "fn:ai-switch.preload",
+      "label": "preload()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 71,
+      "description": "Calls Ollama /api/generate with keep_alive to load the model.",
+      "degree": 3
+    },
+    {
+      "id": "fn:ai-switch.proxy_up",
+      "label": "proxy_up()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 55,
+      "description": "Shell function in ai-switch.sh.",
+      "degree": 1
+    },
+    {
+      "id": "fn:wikipedia_lookup.relevance",
+      "label": "relevance()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 225,
+      "description": "Scores title matches and penalises namespaces, disambiguation and low-value pages.",
+      "degree": 4
+    },
+    {
+      "id": "fn:wikipedia_lookup.render_blocks",
+      "label": "render_blocks()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 348,
+      "description": "Renders parser blocks as Markdown with heading levels.",
+      "degree": 3
+    },
+    {
+      "id": "fn:file_mcp_server.resolve",
+      "label": "resolve()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 28,
+      "description": "Resolves relative paths under AGENT_WORKSPACE.",
+      "degree": 10
+    },
+    {
+      "id": "fn:tool_gate_proxy.rewrite_user",
+      "label": "rewrite_user()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 601,
+      "description": "Rewrites /edit input so path and instruction are separated for the model.",
+      "degree": 2
+    },
+    {
+      "id": "fn:tool_gate_proxy.rounds_after",
+      "label": "rounds_after()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 138,
+      "description": "Function in tool_gate_proxy.py.",
+      "degree": 3
+    },
+    {
+      "id": "fn:tool_gate_proxy.run_command",
+      "label": "run_command()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 539,
+      "description": "Routes /wiki and /web to streaming handlers; buffers everything else.",
+      "degree": 6
+    },
+    {
+      "id": "fn:tool_gate_proxy.run_internal",
+      "label": "run_internal()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 468,
+      "description": "Deterministic dispatcher for file, write and edit commands; uses ask_model for generated content.",
+      "degree": 11
+    },
+    {
+      "id": "fn:ai-switch.say",
+      "label": "say()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 34,
+      "description": "Shell function in ai-switch.sh.",
+      "degree": 1
+    },
+    {
+      "id": "fn:web_search.search",
+      "label": "search()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/web_search.py",
+      "line": 235,
+      "description": "Calls web_search_exa and parses result blocks.",
+      "degree": 5
+    },
+    {
+      "id": "fn:wikipedia_lookup.search_links",
+      "label": "search_links()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 303,
+      "description": "Kiwix HTML-search fallback that collects article links.",
+      "degree": 6
+    },
+    {
+      "id": "fn:ai-switch.show_ram",
+      "label": "show_ram()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 230,
+      "description": "Prints used/available RAM and swap from free -m.",
+      "degree": 3
+    },
+    {
+      "id": "fn:wikipedia_lookup.split_sections",
+      "label": "split_sections()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 365,
+      "description": "Groups blocks into intro and heading-delimited sections.",
+      "degree": 3
+    },
+    {
+      "id": "fn:wikipedia_lookup.split_topic",
+      "label": "split_topic()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 171,
+      "description": "Splits two-line input into an article topic and a question about it.",
+      "degree": 2
+    },
+    {
+      "id": "fn:ai-switch.start_kiwix",
+      "label": "start_kiwix()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 100,
+      "description": "Finds a ZIM and launches kiwix-serve on :8181, recording its PID.",
+      "degree": 6
+    },
+    {
+      "id": "fn:ai-switch.stop_kiwix",
+      "label": "stop_kiwix()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 129,
+      "description": "Stops only the kiwix-serve process recorded in the PID file.",
+      "degree": 3
+    },
+    {
+      "id": "fn:tool_gate_proxy.stream_model",
+      "label": "stream_model()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 227,
+      "description": "Streams Ollama /api/chat tokens through the emit() callback.",
+      "degree": 5
+    },
+    {
+      "id": "fn:file_mcp_server.strip_fence",
+      "label": "strip_fence()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 37,
+      "description": "Removes a model-added code fence and normalises literal \\n escapes.",
+      "degree": 3
+    },
+    {
+      "id": "fn:wikipedia_lookup.strip_tags",
+      "label": "strip_tags()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 387,
+      "description": "Fallback plain-text extraction for unusual pages.",
+      "degree": 2
+    },
+    {
+      "id": "fn:file_mcp_server.tool_result",
+      "label": "tool_result()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/file_mcp_server.py",
+      "line": 24,
+      "description": "Function in file_mcp_server.py.",
+      "degree": 9
+    },
+    {
+      "id": "fn:kiwix_mcp_server.tool_result",
+      "label": "tool_result()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/kiwix_mcp_server.py",
+      "line": 14,
+      "description": "Function in kiwix_mcp_server.py.",
+      "degree": 2
+    },
+    {
+      "id": "fn:wikipedia_lookup.topic_candidates",
+      "label": "topic_candidates()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/wikipedia_lookup.py",
+      "line": 193,
+      "description": "Generates plausible article titles from natural-language phrasing.",
+      "degree": 3
+    },
+    {
+      "id": "fn:ai-switch.unit_state",
+      "label": "unit_state()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 235,
+      "description": "Shell function in ai-switch.sh.",
+      "degree": 2
+    },
+    {
+      "id": "fn:ai-switch.unload_models",
+      "label": "unload_models()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 197,
+      "description": "Calls /api/generate keep_alive=0 for every loaded model.",
+      "degree": 3
+    },
+    {
+      "id": "fn:ai-switch.usage",
+      "label": "usage()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 361,
+      "description": "Shell function in ai-switch.sh.",
+      "degree": 1
+    },
+    {
+      "id": "fn:ai-switch.wait_port",
+      "label": "wait_port()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/ai-switch.sh",
+      "line": 42,
+      "description": "Polls a TCP port until it opens or the retry budget runs out.",
+      "degree": 4
+    },
+    {
+      "id": "fn:tool_gate_proxy.warm_model",
+      "label": "warm_model()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 280,
+      "description": "Background /api/generate call that preloads the model while a lookup runs.",
+      "degree": 4
+    },
+    {
+      "id": "fn:tool_gate_proxy.web_answer",
+      "label": "web_answer()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 422,
+      "description": "web_search.lookup → context_for → stream_model → Sources list.",
+      "degree": 12
+    },
+    {
+      "id": "fn:tool_gate_proxy.wiki_answer",
+      "label": "wiki_answer()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 378,
+      "description": "lookup → context_for → stream_model → Source line and optional outline.",
+      "degree": 13
+    },
+    {
+      "id": "fn:tool_gate_proxy.wiki_structure_question",
+      "label": "wiki_structure_question()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 359,
+      "description": "Detects outline/section/count questions so the real outline is appended.",
+      "degree": 3
+    },
+    {
+      "id": "fn:tool_gate_proxy.workspace_path",
+      "label": "workspace_path()",
+      "kind": "function",
+      "layer": "code",
+      "file": "scripts/tool_gate_proxy.py",
+      "line": 154,
+      "description": "Resolves relative paths under AGENT_WORKSPACE (default ~/AI-Workspace).",
+      "degree": 4
+    },
+    {
+      "id": "cfg:jan-assistant",
+      "label": "jan-config/jan-assistant.json",
+      "kind": "config",
+      "layer": "module",
+      "description": "Assistant instructions snapshot for 'agent'.",
+      "degree": 4
+    },
+    {
+      "id": "cfg:lfm2-assistant",
+      "label": "jan-config/lfm2-tools-assistant.json",
+      "kind": "config",
+      "layer": "module",
+      "description": "Assistant instructions snapshot for 'LFM2.5 Tools'.",
+      "degree": 3
+    },
+    {
+      "id": "cfg:mcp",
+      "label": "jan-config/mcp_config.json",
+      "kind": "config",
+      "layer": "module",
+      "description": "Jan MCP server registrations snapshot.",
+      "degree": 5
+    },
+    {
+      "id": "cfg:settings",
+      "label": "jan-config/settings.json",
+      "kind": "config",
+      "layer": "module",
+      "description": "Jan settings snapshot (provider base_url, model, web search, approvals).",
+      "degree": 6
+    },
+    {
+      "id": "doc:architecture",
+      "label": "ARCHITECTURE.md",
+      "kind": "doc",
+      "layer": "module",
+      "description": "Short Mermaid system sketch.",
+      "degree": 1
+    },
+    {
+      "id": "doc:guide",
+      "label": "guide.md",
+      "kind": "doc",
+      "layer": "module",
+      "description": "Operational manual and recovery card.",
+      "degree": 9
+    },
+    {
+      "id": "feat:edit",
+      "label": "/edit",
+      "kind": "feature",
+      "layer": "module",
+      "description": "Rewrite a file from an instruction, keeping a .bak.",
+      "degree": 4
+    },
+    {
+      "id": "feat:find",
+      "label": "/find",
+      "kind": "feature",
+      "layer": "module",
+      "description": "Recursive glob search from the workspace root.",
+      "degree": 3
+    },
+    {
+      "id": "feat:info",
+      "label": "/info",
+      "kind": "feature",
+      "layer": "module",
+      "description": "Show type, size, mtime and mode.",
+      "degree": 3
+    },
+    {
+      "id": "feat:ls",
+      "label": "/ls",
+      "kind": "feature",
+      "layer": "module",
+      "description": "List a workspace directory.",
+      "degree": 3
+    },
+    {
+      "id": "feat:mkdir",
+      "label": "/mkdir",
+      "kind": "feature",
+      "layer": "module",
+      "description": "Create a workspace directory.",
+      "degree": 3
+    },
+    {
+      "id": "feat:read",
+      "label": "/read",
+      "kind": "feature",
+      "layer": "module",
+      "description": "Print a workspace file.",
+      "degree": 4
+    },
+    {
+      "id": "feat:web",
+      "label": "/web",
+      "kind": "feature",
+      "layer": "module",
+      "description": "Live Exa web search, cited answer and Sources list.",
+      "degree": 4
+    },
+    {
+      "id": "feat:wiki",
+      "label": "/wiki",
+      "kind": "feature",
+      "layer": "module",
+      "description": "Offline Wikipedia lookup, grounded answer and Source URL.",
+      "degree": 6
+    },
+    {
+      "id": "feat:write",
+      "label": "/write",
+      "kind": "feature",
+      "layer": "module",
+      "description": "Generate and save a complete file.",
+      "degree": 4
+    },
+    {
+      "id": "feat:agent-web",
+      "label": "Jan web_search / web_fetch",
+      "kind": "feature",
+      "layer": "module",
+      "description": "Jan's native web tools, passed through in normal chat when live info is wanted.",
+      "degree": 4
+    },
+    {
+      "id": "feat:chat",
+      "label": "normal chat",
+      "kind": "feature",
+      "layer": "module",
+      "description": "No leading command: tools are stripped except web tools for live-info prompts.",
+      "degree": 2
+    },
+    {
+      "id": "file:scripts/ai-switch.sh",
+      "label": "ai-switch.sh",
+      "kind": "file",
+      "layer": "module",
+      "file": "scripts/ai-switch.sh",
+      "description": "On-demand stack controller behind the `ai` command: starts/stops Ollama, the proxy and kiwix-serve, preloads models, and sends one-shot/chat requests.",
+      "degree": 39
+    },
+    {
+      "id": "file:scripts/file_mcp_server.py",
+      "label": "file_mcp_server.py",
+      "kind": "file",
+      "layer": "module",
+      "file": "scripts/file_mcp_server.py",
+      "description": "Dormant stdio MCP server exposing seven workspace file tools. Slash commands are handled by the proxy instead; this mirrors that logic for other clients.",
+      "degree": 28
+    },
+    {
+      "id": "file:scripts/kiwix_mcp_server.py",
+      "label": "kiwix_mcp_server.py",
+      "kind": "file",
+      "layer": "module",
+      "file": "scripts/kiwix_mcp_server.py",
+      "description": "Dormant stdio MCP server exposing one tool, search_wikipedia, backed by wikipedia_lookup.lookup.",
+      "degree": 12
+    },
+    {
+      "id": "file:systemd/ollama-tool-gate.service",
+      "label": "ollama-tool-gate.service",
+      "kind": "file",
+      "layer": "module",
+      "file": "systemd/ollama-tool-gate.service",
+      "description": "User unit that runs the proxy, ordered after ollama.service with Restart=always.",
+      "degree": 2
+    },
+    {
+      "id": "file:scripts/show-installed-ollama-models.sh",
+      "label": "show-installed-ollama-models.sh",
+      "kind": "file",
+      "layer": "module",
+      "file": "scripts/show-installed-ollama-models.sh",
+      "description": "Prints installed Ollama model names as a JSON array for the Quickshell model list.",
+      "degree": 3
+    },
+    {
+      "id": "file:scripts/tool_gate_proxy.py",
+      "label": "tool_gate_proxy.py",
+      "kind": "file",
+      "layer": "module",
+      "file": "scripts/tool_gate_proxy.py",
+      "description": "The single OpenAI-compatible chokepoint on :11435. Intercepts slash commands on the first round, otherwise strips tool definitions and proxies to Ollama.",
+      "degree": 58
+    },
+    {
+      "id": "file:scripts/web_search.py",
+      "label": "web_search.py",
+      "kind": "file",
+      "layer": "module",
+      "file": "scripts/web_search.py",
+      "description": "Minimal MCP Streamable-HTTP client for Exa's keyless web_search_exa and web_fetch_exa tools.",
+      "degree": 20
+    },
+    {
+      "id": "file:scripts/wikipedia_lookup.py",
+      "label": "wikipedia_lookup.py",
+      "kind": "file",
+      "layer": "module",
+      "file": "scripts/wikipedia_lookup.py",
+      "description": "Kiwix HTTP client, HTML article parser, title relevance ranker and budgeted context builder for offline Wikipedia.",
+      "degree": 39
+    },
+    {
+      "id": "ext:exa-mcp",
+      "label": "Exa MCP (mcp.exa.ai)",
+      "kind": "external",
+      "layer": "system",
+      "description": "Public keyless MCP endpoint used for live web search.",
+      "degree": 8
+    },
+    {
+      "id": "ext:jan",
+      "label": "Jan (Flatpak ai.jan.Jan)",
+      "kind": "external",
+      "layer": "system",
+      "description": "Desktop chat UI; its Ollama provider points at the proxy.",
+      "degree": 7
+    },
+    {
+      "id": "ext:ollama",
+      "label": "Ollama :11434",
+      "kind": "external",
+      "layer": "system",
+      "description": "Local model runtime and OpenAI-compatible API.",
+      "degree": 12
+    },
+    {
+      "id": "ext:quickshell-ai",
+      "label": "Quickshell Ai.qml",
+      "kind": "external",
+      "layer": "system",
+      "description": "Model picker; runs show-installed-ollama-models.sh.",
+      "degree": 2
+    },
+    {
+      "id": "ext:quickshell-aichat",
+      "label": "Quickshell AiChat.qml",
+      "kind": "external",
+      "layer": "system",
+      "description": "Sidebar chat; runs wikipedia_lookup.py directly, no proxy.",
+      "degree": 1
+    },
+    {
+      "id": "ext:user",
+      "label": "User",
+      "kind": "external",
+      "layer": "system",
+      "description": "Person using Jan or the `ai` CLI.",
+      "degree": 2
+    },
+    {
+      "id": "ext:zim",
+      "label": "Wikipedia ZIM archive",
+      "kind": "external",
+      "layer": "system",
+      "description": "119 GB offline Wikipedia archive served by kiwix-serve.",
+      "degree": 3
+    },
+    {
+      "id": "ext:ai-cli",
+      "label": "ai CLI (~/.local/bin/ai)",
+      "kind": "external",
+      "layer": "system",
+      "description": "Symlink to scripts/ai-switch.sh.",
+      "degree": 2
+    },
+    {
+      "id": "ext:flatpak-spawn",
+      "label": "flatpak-spawn --host",
+      "kind": "external",
+      "layer": "system",
+      "description": "Lets the Flatpak Jan process start host Python MCP servers.",
+      "degree": 3
+    },
+    {
+      "id": "ext:kiwix-serve",
+      "label": "kiwix-serve :8181",
+      "kind": "external",
+      "layer": "system",
+      "description": "Local HTTP server for the offline Wikipedia ZIM.",
+      "degree": 11
+    },
+    {
+      "id": "ext:systemd",
+      "label": "systemd --user",
+      "kind": "external",
+      "layer": "system",
+      "description": "User service manager for Ollama and the proxy.",
+      "degree": 2
+    },
+    {
+      "id": "ext:ai-workspace",
+      "label": "~/AI-Workspace",
+      "kind": "external",
+      "layer": "system",
+      "description": "Default sandbox for file read/write/edit commands.",
+      "degree": 7
+    },
+    {
+      "id": "ext:jan-model",
+      "label": "Jan-v3.5-4B (llamacpp)",
+      "kind": "model",
+      "layer": "system",
+      "description": "Jan's built-in local model, independent of Ollama.",
+      "degree": 1
+    },
+    {
+      "id": "ext:ollama-model-lfm2",
+      "label": "lfm2.5-tools:latest",
+      "kind": "model",
+      "layer": "system",
+      "description": "Default 1.2B model selected in Jan and preloaded by ai-switch.",
+      "degree": 4
+    },
+    {
+      "id": "ext:ollama-model-qwen",
+      "label": "qwen2.5:3b-instruct",
+      "kind": "model",
+      "layer": "system",
+      "description": "Optional larger chat model.",
+      "degree": 1
+    },
+    {
+      "id": "port:11434",
+      "label": "port 11434",
+      "kind": "port",
+      "layer": "system",
+      "description": "Ollama listen port.",
+      "degree": 1
+    },
+    {
+      "id": "port:11435",
+      "label": "port 11435",
+      "kind": "port",
+      "layer": "system",
+      "description": "Proxy listen port; the only endpoint Jan should use.",
+      "degree": 6
+    },
+    {
+      "id": "port:8181",
+      "label": "port 8181",
+      "kind": "port",
+      "layer": "system",
+      "description": "kiwix-serve listen port.",
+      "degree": 1
+    },
+    {
+      "id": "svc:ollama-tool-gate",
+      "label": "ollama-tool-gate.service",
+      "kind": "service",
+      "layer": "system",
+      "description": "Runs tool_gate_proxy.py; Restart=always, After/Wants ollama.service.",
+      "degree": 8
+    },
+    {
+      "id": "svc:ollama",
+      "label": "ollama.service",
+      "kind": "service",
+      "layer": "system",
+      "description": "User unit for the Ollama daemon.",
+      "degree": 6
+    }
+  ],
+  "edges": [
+    {
+      "source": "feat:edit",
+      "target": "file:scripts/file_mcp_server.py",
+      "kind": "alternative",
+      "label": "MCP tool edit (dormant)"
+    },
+    {
+      "source": "feat:read",
+      "target": "file:scripts/file_mcp_server.py",
+      "kind": "alternative",
+      "label": "MCP tool read (dormant)"
+    },
+    {
+      "source": "feat:wiki",
+      "target": "file:scripts/kiwix_mcp_server.py",
+      "kind": "alternative",
+      "label": "MCP tool search_wikipedia (dormant)"
+    },
+    {
+      "source": "feat:write",
+      "target": "file:scripts/file_mcp_server.py",
+      "kind": "alternative",
+      "label": "MCP tool write (dormant)"
+    },
+    {
+      "source": "cfg:settings",
+      "target": "cfg:mcp",
+      "kind": "approves",
+      "label": "approvedServers: files, kiwix-wikipedia"
+    },
+    {
+      "source": "fn:ai-switch.cmd_ask",
+      "target": "fn:ai-switch.ask_raw",
+      "kind": "calls",
+      "label": "send request"
+    },
+    {
+      "source": "fn:ai-switch.cmd_ask",
+      "target": "fn:ai-switch.cmd_on",
+      "kind": "calls",
+      "label": "ensure stack"
+    },
+    {
+      "source": "fn:ai-switch.cmd_chat",
+      "target": "fn:ai-switch.ask_raw",
+      "kind": "calls",
+      "label": "per line"
+    },
+    {
+      "source": "fn:ai-switch.cmd_chat",
+      "target": "fn:ai-switch.cmd_off",
+      "kind": "calls",
+      "label": "on exit"
+    },
+    {
+      "source": "fn:ai-switch.cmd_chat",
+      "target": "fn:ai-switch.cmd_on",
+      "kind": "calls",
+      "label": "ensure stack"
+    },
+    {
+      "source": "fn:ai-switch.cmd_chat",
+      "target": "fn:ai-switch.cmd_status",
+      "kind": "calls",
+      "label": "/status"
+    },
+    {
+      "source": "fn:ai-switch.cmd_off",
+      "target": "fn:ai-switch.show_ram",
+      "kind": "calls",
+      "label": "report"
+    },
+    {
+      "source": "fn:ai-switch.cmd_off",
+      "target": "fn:ai-switch.stop_kiwix",
+      "kind": "calls",
+      "label": "stop kiwix"
+    },
+    {
+      "source": "fn:ai-switch.cmd_off",
+      "target": "fn:ai-switch.unload_models",
+      "kind": "calls",
+      "label": "free RAM"
+    },
+    {
+      "source": "fn:ai-switch.cmd_on",
+      "target": "fn:ai-switch.jan_running",
+      "kind": "calls",
+      "label": "warn if Jan is open"
+    },
+    {
+      "source": "fn:ai-switch.cmd_on",
+      "target": "fn:ai-switch.model_loaded",
+      "kind": "calls",
+      "label": "check /api/ps"
+    },
+    {
+      "source": "fn:ai-switch.cmd_on",
+      "target": "fn:ai-switch.preload",
+      "kind": "calls",
+      "label": "load model"
+    },
+    {
+      "source": "fn:ai-switch.cmd_on",
+      "target": "fn:ai-switch.start_kiwix",
+      "kind": "calls",
+      "label": "start kiwix"
+    },
+    {
+      "source": "fn:ai-switch.cmd_on",
+      "target": "fn:ai-switch.wait_port",
+      "kind": "calls",
+      "label": "wait for 11434/11435"
+    },
+    {
+      "source": "fn:ai-switch.cmd_once",
+      "target": "fn:ai-switch.ask_raw",
+      "kind": "calls",
+      "label": "send request"
+    },
+    {
+      "source": "fn:ai-switch.cmd_once",
+      "target": "fn:ai-switch.cmd_off",
+      "kind": "calls",
+      "label": "shut down"
+    },
+    {
+      "source": "fn:ai-switch.cmd_once",
+      "target": "fn:ai-switch.cmd_on",
+      "kind": "calls",
+      "label": "ensure stack"
+    },
+    {
+      "source": "fn:ai-switch.cmd_status",
+      "target": "fn:ai-switch.kiwix_up",
+      "kind": "calls",
+      "label": "kiwix probe"
+    },
+    {
+      "source": "fn:ai-switch.cmd_status",
+      "target": "fn:ai-switch.ollama_up",
+      "kind": "calls",
+      "label": "ollama probe"
+    },
+    {
+      "source": "fn:ai-switch.cmd_status",
+      "target": "fn:ai-switch.port_open",
+      "kind": "calls",
+      "label": "port probes"
+    },
+    {
+      "source": "fn:ai-switch.cmd_status",
+      "target": "fn:ai-switch.show_ram",
+      "kind": "calls",
+      "label": "RAM report"
+    },
+    {
+      "source": "fn:ai-switch.cmd_status",
+      "target": "fn:ai-switch.unit_state",
+      "kind": "calls",
+      "label": "unit state"
+    },
+    {
+      "source": "fn:ai-switch.start_kiwix",
+      "target": "fn:ai-switch.find_zim",
+      "kind": "calls",
+      "label": "locate archive"
+    },
+    {
+      "source": "fn:ai-switch.start_kiwix",
+      "target": "fn:ai-switch.kiwix_up",
+      "kind": "calls",
+      "label": "already running?"
+    },
+    {
+      "source": "fn:ai-switch.start_kiwix",
+      "target": "fn:ai-switch.wait_port",
+      "kind": "calls",
+      "label": "wait for :8181"
+    },
+    {
+      "source": "fn:ai-switch.wait_port",
+      "target": "fn:ai-switch.port_open",
+      "kind": "calls",
+      "label": "poll"
+    },
+    {
+      "source": "fn:file_mcp_server.call_tool",
+      "target": "fn:file_mcp_server.tool_result",
+      "kind": "calls",
+      "label": "L239"
+    },
+    {
+      "source": "fn:file_mcp_server.do_edit",
+      "target": "fn:file_mcp_server.resolve",
+      "kind": "calls",
+      "label": "L82"
+    },
+    {
+      "source": "fn:file_mcp_server.do_edit",
+      "target": "fn:file_mcp_server.strip_fence",
+      "kind": "calls",
+      "label": "L85"
+    },
+    {
+      "source": "fn:file_mcp_server.do_edit",
+      "target": "fn:file_mcp_server.tool_result",
+      "kind": "calls",
+      "label": "L94"
+    },
+    {
+      "source": "fn:file_mcp_server.do_find",
+      "target": "fn:file_mcp_server.resolve",
+      "kind": "calls",
+      "label": "L114"
+    },
+    {
+      "source": "fn:file_mcp_server.do_find",
+      "target": "fn:file_mcp_server.tool_result",
+      "kind": "calls",
+      "label": "L128"
+    },
+    {
+      "source": "fn:file_mcp_server.do_info",
+      "target": "fn:file_mcp_server.resolve",
+      "kind": "calls",
+      "label": "L132"
+    },
+    {
+      "source": "fn:file_mcp_server.do_info",
+      "target": "fn:file_mcp_server.tool_result",
+      "kind": "calls",
+      "label": "L137"
+    },
+    {
+      "source": "fn:file_mcp_server.do_ls",
+      "target": "fn:file_mcp_server.resolve",
+      "kind": "calls",
+      "label": "L100"
+    },
+    {
+      "source": "fn:file_mcp_server.do_ls",
+      "target": "fn:file_mcp_server.tool_result",
+      "kind": "calls",
+      "label": "L110"
+    },
+    {
+      "source": "fn:file_mcp_server.do_mkdir",
+      "target": "fn:file_mcp_server.resolve",
+      "kind": "calls",
+      "label": "L145"
+    },
+    {
+      "source": "fn:file_mcp_server.do_mkdir",
+      "target": "fn:file_mcp_server.tool_result",
+      "kind": "calls",
+      "label": "L147"
+    },
+    {
+      "source": "fn:file_mcp_server.do_read",
+      "target": "fn:file_mcp_server.resolve",
+      "kind": "calls",
+      "label": "L61"
+    },
+    {
+      "source": "fn:file_mcp_server.do_read",
+      "target": "fn:file_mcp_server.tool_result",
+      "kind": "calls",
+      "label": "L63"
+    },
+    {
+      "source": "fn:file_mcp_server.do_write",
+      "target": "fn:file_mcp_server.resolve",
+      "kind": "calls",
+      "label": "L72"
+    },
+    {
+      "source": "fn:file_mcp_server.do_write",
+      "target": "fn:file_mcp_server.strip_fence",
+      "kind": "calls",
+      "label": "L73"
+    },
+    {
+      "source": "fn:file_mcp_server.do_write",
+      "target": "fn:file_mcp_server.tool_result",
+      "kind": "calls",
+      "label": "L78"
+    },
+    {
+      "source": "fn:file_mcp_server.handle",
+      "target": "fn:file_mcp_server.call_tool",
+      "kind": "calls",
+      "label": "L270"
+    },
+    {
+      "source": "fn:file_mcp_server.main",
+      "target": "fn:file_mcp_server.handle",
+      "kind": "calls",
+      "label": "L286"
+    },
+    {
+      "source": "fn:kiwix_mcp_server.call_tool",
+      "target": "fn:kiwix_mcp_server.tool_result",
+      "kind": "calls",
+      "label": "L38"
+    },
+    {
+      "source": "fn:kiwix_mcp_server.call_tool",
+      "target": "fn:wikipedia_lookup.lookup#499",
+      "kind": "calls",
+      "label": "L24"
+    },
+    {
+      "source": "fn:kiwix_mcp_server.handle",
+      "target": "fn:kiwix_mcp_server.call_tool",
+      "kind": "calls",
+      "label": "L81"
+    },
+    {
+      "source": "fn:kiwix_mcp_server.main",
+      "target": "fn:kiwix_mcp_server.handle",
+      "kind": "calls",
+      "label": "L97"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.Proxy._read_body",
+      "kind": "calls",
+      "label": "L789"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.Proxy._respond_text",
+      "kind": "calls",
+      "label": "L820"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.Proxy._send",
+      "kind": "calls",
+      "label": "L844"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.Proxy._stream_command",
+      "kind": "calls",
+      "label": "L816"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.filter_payload",
+      "kind": "calls",
+      "label": "L822"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.last_user_index",
+      "kind": "calls",
+      "label": "L799"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.message_text",
+      "kind": "calls",
+      "label": "L800"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.parse_command",
+      "kind": "calls",
+      "label": "L800"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.rounds_after",
+      "kind": "calls",
+      "label": "L808"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.run_command",
+      "kind": "calls",
+      "label": "L819"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "fn:tool_gate_proxy.warm_model",
+      "kind": "calls",
+      "label": "L812"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._respond_text",
+      "target": "fn:tool_gate_proxy.Proxy._send",
+      "kind": "calls",
+      "label": "L724"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._stream_command",
+      "target": "fn:tool_gate_proxy.run_command",
+      "kind": "calls",
+      "label": "L776"
+    },
+    {
+      "source": "fn:tool_gate_proxy.directive_for",
+      "target": "fn:tool_gate_proxy.last_tool_content",
+      "kind": "calls",
+      "label": "L589"
+    },
+    {
+      "source": "fn:tool_gate_proxy.file_action",
+      "target": "fn:tool_gate_proxy.workspace_path",
+      "kind": "calls",
+      "label": "L305"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "fn:tool_gate_proxy.add_directive",
+      "kind": "calls",
+      "label": "L643"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "fn:tool_gate_proxy.directive_for",
+      "kind": "calls",
+      "label": "L643"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "fn:tool_gate_proxy.last_user_index",
+      "kind": "calls",
+      "label": "L634"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "fn:tool_gate_proxy.message_text",
+      "kind": "calls",
+      "label": "L636"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "fn:tool_gate_proxy.parse_command",
+      "kind": "calls",
+      "label": "L635"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "fn:tool_gate_proxy.rewrite_user",
+      "kind": "calls",
+      "label": "L644"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "fn:tool_gate_proxy.rounds_after",
+      "kind": "calls",
+      "label": "L640"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_command",
+      "target": "fn:tool_gate_proxy.run_internal",
+      "kind": "calls",
+      "label": "L545"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_command",
+      "target": "fn:tool_gate_proxy.web_answer",
+      "kind": "calls",
+      "label": "L544"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_command",
+      "target": "fn:tool_gate_proxy.wiki_answer",
+      "kind": "calls",
+      "label": "L542"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_internal",
+      "target": "fn:tool_gate_proxy.ask_model",
+      "kind": "calls",
+      "label": "L513"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_internal",
+      "target": "fn:tool_gate_proxy.drop_echoed_header",
+      "kind": "calls",
+      "label": "L524"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_internal",
+      "target": "fn:tool_gate_proxy.extract_code",
+      "kind": "calls",
+      "label": "L524"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_internal",
+      "target": "fn:tool_gate_proxy.file_action",
+      "kind": "calls",
+      "label": "L479"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_internal",
+      "target": "fn:tool_gate_proxy.language_of",
+      "kind": "calls",
+      "label": "L530"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_internal",
+      "target": "fn:tool_gate_proxy.workspace_path",
+      "kind": "calls",
+      "label": "L502"
+    },
+    {
+      "source": "fn:tool_gate_proxy.web_answer",
+      "target": "file:scripts/web_search.py",
+      "kind": "calls",
+      "label": "lookup + context_for"
+    },
+    {
+      "source": "fn:tool_gate_proxy.web_answer",
+      "target": "fn:tool_gate_proxy.stream_model",
+      "kind": "calls",
+      "label": "L437"
+    },
+    {
+      "source": "fn:tool_gate_proxy.web_answer",
+      "target": "fn:web_search.context_for",
+      "kind": "calls",
+      "label": "L436"
+    },
+    {
+      "source": "fn:tool_gate_proxy.web_answer",
+      "target": "fn:web_search.lookup",
+      "kind": "calls",
+      "label": "L430"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "file:scripts/wikipedia_lookup.py",
+      "kind": "calls",
+      "label": "lookup + context_for"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "fn:tool_gate_proxy.stream_model",
+      "kind": "calls",
+      "label": "L396"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "fn:tool_gate_proxy.wiki_structure_question",
+      "kind": "calls",
+      "label": "L404"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "fn:wikipedia_lookup.context_for",
+      "kind": "calls",
+      "label": "L395"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "fn:wikipedia_lookup.is_boilerplate",
+      "kind": "calls",
+      "label": "L401"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "fn:wikipedia_lookup.lookup#499",
+      "kind": "calls",
+      "label": "L387"
+    },
+    {
+      "source": "fn:web_search.McpSession.__enter__",
+      "target": "fn:web_search.McpSession.initialize",
+      "kind": "calls",
+      "label": "L164"
+    },
+    {
+      "source": "fn:web_search.McpSession._post",
+      "target": "fn:web_search.McpSession._parse_sse",
+      "kind": "calls",
+      "label": "L101"
+    },
+    {
+      "source": "fn:web_search.McpSession.call",
+      "target": "ext:exa-mcp",
+      "kind": "calls",
+      "label": "tools/call"
+    },
+    {
+      "source": "fn:web_search.McpSession.call",
+      "target": "fn:web_search.McpSession._post",
+      "kind": "calls",
+      "label": "L147"
+    },
+    {
+      "source": "fn:web_search.McpSession.call",
+      "target": "fn:web_search._content_text",
+      "kind": "calls",
+      "label": "L161"
+    },
+    {
+      "source": "fn:web_search.McpSession.initialize",
+      "target": "fn:web_search.McpSession._post",
+      "kind": "calls",
+      "label": "L130"
+    },
+    {
+      "source": "fn:web_search.fetch",
+      "target": "ext:exa-mcp",
+      "kind": "calls",
+      "label": "web_fetch_exa"
+    },
+    {
+      "source": "fn:web_search.fetch",
+      "target": "fn:web_search._call",
+      "kind": "calls",
+      "label": "L247"
+    },
+    {
+      "source": "fn:web_search.lookup",
+      "target": "fn:web_search._sources",
+      "kind": "calls",
+      "label": "L280"
+    },
+    {
+      "source": "fn:web_search.lookup",
+      "target": "fn:web_search.fetch",
+      "kind": "calls",
+      "label": "L276"
+    },
+    {
+      "source": "fn:web_search.lookup",
+      "target": "fn:web_search.search",
+      "kind": "calls",
+      "label": "L271"
+    },
+    {
+      "source": "fn:web_search.main",
+      "target": "fn:web_search.context_for",
+      "kind": "calls",
+      "label": "L342"
+    },
+    {
+      "source": "fn:web_search.main",
+      "target": "fn:web_search.lookup",
+      "kind": "calls",
+      "label": "L334"
+    },
+    {
+      "source": "fn:web_search.search",
+      "target": "ext:exa-mcp",
+      "kind": "calls",
+      "label": "web_search_exa"
+    },
+    {
+      "source": "fn:web_search.search",
+      "target": "fn:web_search._call",
+      "kind": "calls",
+      "label": "L236"
+    },
+    {
+      "source": "fn:web_search.search",
+      "target": "fn:web_search._split_results",
+      "kind": "calls",
+      "label": "L240"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ArticleParser.handle_endtag",
+      "target": "fn:wikipedia_lookup.ArticleParser._flush",
+      "kind": "calls",
+      "label": "L113"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ArticleParser.handle_starttag",
+      "target": "fn:wikipedia_lookup.ArticleParser._flush",
+      "kind": "calls",
+      "label": "L105"
+    },
+    {
+      "source": "fn:wikipedia_lookup.build_result",
+      "target": "fn:wikipedia_lookup.fetch",
+      "kind": "calls",
+      "label": "L399"
+    },
+    {
+      "source": "fn:wikipedia_lookup.build_result",
+      "target": "fn:wikipedia_lookup.normalize",
+      "kind": "calls",
+      "label": "L406"
+    },
+    {
+      "source": "fn:wikipedia_lookup.build_result",
+      "target": "fn:wikipedia_lookup.render_blocks",
+      "kind": "calls",
+      "label": "L422"
+    },
+    {
+      "source": "fn:wikipedia_lookup.build_result",
+      "target": "fn:wikipedia_lookup.split_sections",
+      "kind": "calls",
+      "label": "L427"
+    },
+    {
+      "source": "fn:wikipedia_lookup.build_result",
+      "target": "fn:wikipedia_lookup.strip_tags",
+      "kind": "calls",
+      "label": "L424"
+    },
+    {
+      "source": "fn:wikipedia_lookup.context_for",
+      "target": "fn:wikipedia_lookup.is_boilerplate",
+      "kind": "calls",
+      "label": "L511"
+    },
+    {
+      "source": "fn:wikipedia_lookup.direct_article",
+      "target": "fn:wikipedia_lookup.meta_redirect",
+      "kind": "calls",
+      "label": "L281"
+    },
+    {
+      "source": "fn:wikipedia_lookup.direct_article",
+      "target": "fn:wikipedia_lookup.normalize",
+      "kind": "calls",
+      "label": "L296"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ensure_server",
+      "target": "fn:wikipedia_lookup.fetch",
+      "kind": "calls",
+      "label": "L134"
+    },
+    {
+      "source": "fn:wikipedia_lookup.is_boilerplate",
+      "target": "fn:wikipedia_lookup.normalize",
+      "kind": "calls",
+      "label": "L394"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "fn:wikipedia_lookup.build_result",
+      "kind": "calls",
+      "label": "L487"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "fn:wikipedia_lookup.direct_article",
+      "kind": "calls",
+      "label": "L455"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "fn:wikipedia_lookup.ensure_server",
+      "kind": "calls",
+      "label": "L448"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "fn:wikipedia_lookup.relevance",
+      "kind": "calls",
+      "label": "L473"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "fn:wikipedia_lookup.search_links",
+      "kind": "calls",
+      "label": "L464"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "fn:wikipedia_lookup.split_topic",
+      "kind": "calls",
+      "label": "L449"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "fn:wikipedia_lookup.topic_candidates",
+      "kind": "calls",
+      "label": "L450"
+    },
+    {
+      "source": "fn:wikipedia_lookup.main",
+      "target": "fn:wikipedia_lookup.lookup#499",
+      "kind": "calls",
+      "label": "L546"
+    },
+    {
+      "source": "fn:wikipedia_lookup.relevance",
+      "target": "fn:wikipedia_lookup.normalize",
+      "kind": "calls",
+      "label": "L226"
+    },
+    {
+      "source": "fn:wikipedia_lookup.search_links",
+      "target": "fn:wikipedia_lookup.fetch",
+      "kind": "calls",
+      "label": "L310"
+    },
+    {
+      "source": "fn:wikipedia_lookup.split_sections",
+      "target": "fn:wikipedia_lookup.render_blocks",
+      "kind": "calls",
+      "label": "L383"
+    },
+    {
+      "source": "fn:wikipedia_lookup.topic_candidates",
+      "target": "fn:wikipedia_lookup.clean_query",
+      "kind": "calls",
+      "label": "L195"
+    },
+    {
+      "source": "cfg:settings",
+      "target": "ext:exa-mcp",
+      "kind": "configures",
+      "label": "searchProvider: exa (keyless)"
+    },
+    {
+      "source": "cfg:settings",
+      "target": "ext:jan",
+      "kind": "configures",
+      "label": "live settings snapshot"
+    },
+    {
+      "source": "cfg:settings",
+      "target": "port:11435",
+      "kind": "configures",
+      "label": "base_url http://localhost:11435/v1"
+    },
+    {
+      "source": "ext:jan",
+      "target": "port:11435",
+      "kind": "connects",
+      "label": "Ollama provider base_url"
+    },
+    {
+      "source": "class:tool_gate_proxy.Proxy",
+      "target": "fn:tool_gate_proxy.Proxy._forward",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:tool_gate_proxy.Proxy",
+      "target": "fn:tool_gate_proxy.Proxy._read_body",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:tool_gate_proxy.Proxy",
+      "target": "fn:tool_gate_proxy.Proxy._respond_text",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:tool_gate_proxy.Proxy",
+      "target": "fn:tool_gate_proxy.Proxy._send",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:tool_gate_proxy.Proxy",
+      "target": "fn:tool_gate_proxy.Proxy._stream_command",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:tool_gate_proxy.Proxy",
+      "target": "fn:tool_gate_proxy.Proxy.do_OPTIONS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:tool_gate_proxy.Proxy",
+      "target": "fn:tool_gate_proxy.Proxy.log_message",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:web_search.McpSession",
+      "target": "fn:web_search.McpSession.__enter__",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:web_search.McpSession",
+      "target": "fn:web_search.McpSession.__exit__",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:web_search.McpSession",
+      "target": "fn:web_search.McpSession.__init__",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:web_search.McpSession",
+      "target": "fn:web_search.McpSession._parse_sse",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:web_search.McpSession",
+      "target": "fn:web_search.McpSession._post",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:web_search.McpSession",
+      "target": "fn:web_search.McpSession.call",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:web_search.McpSession",
+      "target": "fn:web_search.McpSession.initialize",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:wikipedia_lookup.ArticleParser",
+      "target": "fn:wikipedia_lookup.ArticleParser.__init__",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:wikipedia_lookup.ArticleParser",
+      "target": "fn:wikipedia_lookup.ArticleParser._flush",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:wikipedia_lookup.ArticleParser",
+      "target": "fn:wikipedia_lookup.ArticleParser.handle_data",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:wikipedia_lookup.ArticleParser",
+      "target": "fn:wikipedia_lookup.ArticleParser.handle_endtag",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "class:wikipedia_lookup.ArticleParser",
+      "target": "fn:wikipedia_lookup.ArticleParser.handle_starttag",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.ask_raw",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_ask",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_chat",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_off",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_on",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_once",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_status",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.die",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.find_zim",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.jan_running",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.kiwix_up",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.model_loaded",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.ollama_up",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.out",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.port_open",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.preload",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.proxy_up",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.say",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.show_ram",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.start_kiwix",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.stop_kiwix",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.unit_state",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.unload_models",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.usage",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.wait_port",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "const:file_mcp_server.HANDLERS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "const:file_mcp_server.MAX_FIND",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "const:file_mcp_server.MAX_READ",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "const:file_mcp_server.PROTOCOL_VERSION",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "const:file_mcp_server.ROOT",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "const:file_mcp_server.SERVER_INFO",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "const:file_mcp_server.TOOLS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.call_tool",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.do_edit",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.do_find",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.do_info",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.do_ls",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.do_mkdir",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.do_read",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.do_write",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.handle",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.main",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.resolve",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.strip_fence",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "fn:file_mcp_server.tool_result",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/kiwix_mcp_server.py",
+      "target": "const:kiwix_mcp_server.PROTOCOL_VERSION",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/kiwix_mcp_server.py",
+      "target": "const:kiwix_mcp_server.SERVER_INFO",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/kiwix_mcp_server.py",
+      "target": "fn:kiwix_mcp_server.call_tool",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/kiwix_mcp_server.py",
+      "target": "fn:kiwix_mcp_server.handle",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/kiwix_mcp_server.py",
+      "target": "fn:kiwix_mcp_server.main",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/kiwix_mcp_server.py",
+      "target": "fn:kiwix_mcp_server.tool_result",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "class:tool_gate_proxy.Proxy",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.ANSWER_TOKENS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.COMMANDS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.FILE_PATTERN",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.HOP_HEADERS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.LISTEN",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.UPSTREAM",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.USAGE",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.WEB_COUNT",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.WEB_FETCH",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.WEB_HINT",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.WEB_TOOLS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.WIKI_BUDGET",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.WIKI_STRUCTURE_WORDS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "const:tool_gate_proxy.WIKI_SYSTEM",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.add_directive",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.ask_model",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.directive_for",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.drop_echoed_header",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.extract_code",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.file_action",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.filter_payload",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.language_of",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.last_tool_content",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.last_user_index",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.main",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.message_text",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.parse_command",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.rewrite_user",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.rounds_after",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.run_command",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.run_internal",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.stream_model",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.warm_model",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.web_answer",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.wiki_answer",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.wiki_structure_question",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "fn:tool_gate_proxy.workspace_path",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "class:web_search.McpError",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "class:web_search.McpSession",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "const:web_search.MCP_URL",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "const:web_search.TIMEOUT",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "const:web_search.UA",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "fn:web_search._call",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "fn:web_search._content_text",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "fn:web_search._sources",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "fn:web_search._split_results",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "fn:web_search.context_for",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "fn:web_search.fetch",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "fn:web_search.lookup",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "fn:web_search.main",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "fn:web_search.search",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "class:wikipedia_lookup.ArticleParser",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.ARCHIVE",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.BASE",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.BOILERPLATE_SECTIONS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.CONTENT",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.EXCERPT_CHARS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.LOW_VALUE_TITLES",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.MAX_RESULTS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.SKIP_CLASSES",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.SKIP_TAGS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.STOPWORDS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "const:wikipedia_lookup.VOID_TAGS",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.build_result",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.clean_query",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.context_for",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.direct_article",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.ensure_server",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.fetch",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.is_boilerplate",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.lookup",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.lookup#499",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.main",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.meta_redirect",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.normalize",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.relevance",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.render_blocks",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.search_links",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.split_sections",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.split_topic",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.strip_tags",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "fn:wikipedia_lookup.topic_candidates",
+      "kind": "contains",
+      "label": "defines"
+    },
+    {
+      "source": "file:systemd/ollama-tool-gate.service",
+      "target": "svc:ollama-tool-gate",
+      "kind": "defines",
+      "label": "unit file"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup#499",
+      "target": "fn:wikipedia_lookup.lookup",
+      "kind": "delegates",
+      "label": "_lookup_uncached (lru_cache wrapper)"
+    },
+    {
+      "source": "cfg:jan-assistant",
+      "target": "feat:agent-web",
+      "kind": "describes",
+      "label": "web_search/web_fetch guidance"
+    },
+    {
+      "source": "cfg:jan-assistant",
+      "target": "feat:web",
+      "kind": "describes",
+      "label": "slash-command list"
+    },
+    {
+      "source": "cfg:jan-assistant",
+      "target": "feat:wiki",
+      "kind": "describes",
+      "label": "slash-command list"
+    },
+    {
+      "source": "cfg:lfm2-assistant",
+      "target": "feat:agent-web",
+      "kind": "describes",
+      "label": "web_search/web_fetch guidance"
+    },
+    {
+      "source": "cfg:lfm2-assistant",
+      "target": "feat:wiki",
+      "kind": "describes",
+      "label": "slash-command list"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_ask",
+      "kind": "dispatches",
+      "label": "case ask"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_chat",
+      "kind": "dispatches",
+      "label": "case chat"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_off",
+      "kind": "dispatches",
+      "label": "case off|stop"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_on",
+      "kind": "dispatches",
+      "label": "case on|start"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_once",
+      "kind": "dispatches",
+      "label": "case once"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "fn:ai-switch.cmd_status",
+      "kind": "dispatches",
+      "label": "case status"
+    },
+    {
+      "source": "doc:architecture",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "documents",
+      "label": "system sketch"
+    },
+    {
+      "source": "doc:guide",
+      "target": "cfg:mcp",
+      "kind": "documents",
+      "label": "guide.md"
+    },
+    {
+      "source": "doc:guide",
+      "target": "cfg:settings",
+      "kind": "documents",
+      "label": "guide.md"
+    },
+    {
+      "source": "doc:guide",
+      "target": "file:scripts/ai-switch.sh",
+      "kind": "documents",
+      "label": "guide.md"
+    },
+    {
+      "source": "doc:guide",
+      "target": "file:scripts/file_mcp_server.py",
+      "kind": "documents",
+      "label": "guide.md"
+    },
+    {
+      "source": "doc:guide",
+      "target": "file:scripts/kiwix_mcp_server.py",
+      "kind": "documents",
+      "label": "guide.md"
+    },
+    {
+      "source": "doc:guide",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "documents",
+      "label": "guide.md"
+    },
+    {
+      "source": "doc:guide",
+      "target": "file:scripts/web_search.py",
+      "kind": "documents",
+      "label": "guide.md"
+    },
+    {
+      "source": "doc:guide",
+      "target": "file:scripts/wikipedia_lookup.py",
+      "kind": "documents",
+      "label": "guide.md"
+    },
+    {
+      "source": "doc:guide",
+      "target": "svc:ollama-tool-gate",
+      "kind": "documents",
+      "label": "guide.md"
+    },
+    {
+      "source": "file:systemd/ollama-tool-gate.service",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "execs",
+      "label": "ExecStart"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "ext:ollama",
+      "kind": "forwards",
+      "label": "chat completions to :11434"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "ext:ollama-model-lfm2",
+      "kind": "generates-with",
+      "label": "ask_model / stream_model"
+    },
+    {
+      "source": "feat:chat",
+      "target": "fn:tool_gate_proxy.filter_payload",
+      "kind": "handled-by",
+      "label": "strips tools"
+    },
+    {
+      "source": "feat:edit",
+      "target": "fn:tool_gate_proxy.run_internal",
+      "kind": "handled-by",
+      "label": "ask_model + .bak + write"
+    },
+    {
+      "source": "feat:find",
+      "target": "fn:tool_gate_proxy.file_action",
+      "kind": "handled-by",
+      "label": "run_internal"
+    },
+    {
+      "source": "feat:info",
+      "target": "fn:tool_gate_proxy.file_action",
+      "kind": "handled-by",
+      "label": "run_internal"
+    },
+    {
+      "source": "feat:ls",
+      "target": "fn:tool_gate_proxy.file_action",
+      "kind": "handled-by",
+      "label": "run_internal"
+    },
+    {
+      "source": "feat:mkdir",
+      "target": "fn:tool_gate_proxy.file_action",
+      "kind": "handled-by",
+      "label": "run_internal"
+    },
+    {
+      "source": "feat:read",
+      "target": "fn:tool_gate_proxy.file_action",
+      "kind": "handled-by",
+      "label": "run_internal"
+    },
+    {
+      "source": "feat:web",
+      "target": "fn:tool_gate_proxy.web_answer",
+      "kind": "handled-by",
+      "label": "run_command"
+    },
+    {
+      "source": "feat:wiki",
+      "target": "fn:tool_gate_proxy.wiki_answer",
+      "kind": "handled-by",
+      "label": "run_command"
+    },
+    {
+      "source": "feat:write",
+      "target": "fn:tool_gate_proxy.run_internal",
+      "kind": "handled-by",
+      "label": "ask_model + direct write"
+    },
+    {
+      "source": "feat:chat",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "implemented-in",
+      "label": "tool_gate_proxy.py"
+    },
+    {
+      "source": "feat:edit",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "implemented-in",
+      "label": "tool_gate_proxy.py"
+    },
+    {
+      "source": "feat:find",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "implemented-in",
+      "label": "tool_gate_proxy.py"
+    },
+    {
+      "source": "feat:info",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "implemented-in",
+      "label": "tool_gate_proxy.py"
+    },
+    {
+      "source": "feat:ls",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "implemented-in",
+      "label": "tool_gate_proxy.py"
+    },
+    {
+      "source": "feat:mkdir",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "implemented-in",
+      "label": "tool_gate_proxy.py"
+    },
+    {
+      "source": "feat:read",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "implemented-in",
+      "label": "tool_gate_proxy.py"
+    },
+    {
+      "source": "feat:web",
+      "target": "file:scripts/web_search.py",
+      "kind": "implemented-in",
+      "label": "web_search.py"
+    },
+    {
+      "source": "feat:wiki",
+      "target": "file:scripts/wikipedia_lookup.py",
+      "kind": "implemented-in",
+      "label": "wikipedia_lookup.py"
+    },
+    {
+      "source": "feat:write",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "implemented-in",
+      "label": "tool_gate_proxy.py"
+    },
+    {
+      "source": "file:scripts/kiwix_mcp_server.py",
+      "target": "file:scripts/wikipedia_lookup.py",
+      "kind": "imports",
+      "label": "module import"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "file:scripts/web_search.py",
+      "kind": "imports",
+      "label": "module import"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "file:scripts/wikipedia_lookup.py",
+      "kind": "imports",
+      "label": "module import"
+    },
+    {
+      "source": "fn:tool_gate_proxy.web_answer",
+      "target": "file:scripts/web_search.py",
+      "kind": "imports",
+      "label": "L424"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "file:scripts/wikipedia_lookup.py",
+      "kind": "imports",
+      "label": "L380"
+    },
+    {
+      "source": "fn:web_search.McpSession._post",
+      "target": "class:web_search.McpError",
+      "kind": "instantiates",
+      "label": "L94"
+    },
+    {
+      "source": "fn:web_search.McpSession.call",
+      "target": "class:web_search.McpError",
+      "kind": "instantiates",
+      "label": "L155"
+    },
+    {
+      "source": "fn:web_search.McpSession.initialize",
+      "target": "class:web_search.McpError",
+      "kind": "instantiates",
+      "label": "L142"
+    },
+    {
+      "source": "fn:web_search._call",
+      "target": "class:web_search.McpSession",
+      "kind": "instantiates",
+      "label": "L224"
+    },
+    {
+      "source": "fn:wikipedia_lookup.build_result",
+      "target": "class:wikipedia_lookup.ArticleParser",
+      "kind": "instantiates",
+      "label": "L400"
+    },
+    {
+      "source": "cfg:jan-assistant",
+      "target": "ext:jan",
+      "kind": "instructs",
+      "label": "agent instructions"
+    },
+    {
+      "source": "cfg:lfm2-assistant",
+      "target": "ext:jan",
+      "kind": "instructs",
+      "label": "lfm2-tools instructions"
+    },
+    {
+      "source": "cfg:mcp",
+      "target": "ext:flatpak-spawn",
+      "kind": "launches-via",
+      "label": "Flatpak → host Python"
+    },
+    {
+      "source": "ext:kiwix-serve",
+      "target": "port:8181",
+      "kind": "listens",
+      "label": "kiwix HTTP"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "port:11435",
+      "kind": "listens",
+      "label": "LISTEN",
+      "evidence": "tool_gate_proxy.py:21"
+    },
+    {
+      "source": "svc:ollama",
+      "target": "port:11434",
+      "kind": "listens",
+      "label": "Ollama API"
+    },
+    {
+      "source": "ext:ollama",
+      "target": "ext:ollama-model-lfm2",
+      "kind": "loads",
+      "label": "default model"
+    },
+    {
+      "source": "ext:ollama",
+      "target": "ext:ollama-model-qwen",
+      "kind": "loads",
+      "label": "optional model"
+    },
+    {
+      "source": "ext:systemd",
+      "target": "svc:ollama",
+      "kind": "manages",
+      "label": "user unit"
+    },
+    {
+      "source": "ext:systemd",
+      "target": "svc:ollama-tool-gate",
+      "kind": "manages",
+      "label": "user unit"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "mirrors",
+      "label": "same seven file tools, separate implementations"
+    },
+    {
+      "source": "svc:ollama-tool-gate",
+      "target": "svc:ollama",
+      "kind": "orders",
+      "label": "After/Wants",
+      "evidence": "systemd/ollama-tool-gate.service:3-4"
+    },
+    {
+      "source": "feat:agent-web",
+      "target": "fn:tool_gate_proxy.filter_payload",
+      "kind": "passes-through",
+      "label": "WEB_TOOLS"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "ext:ollama-model-lfm2",
+      "kind": "preloads",
+      "label": "AI_MODEL default"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "ext:ollama",
+      "kind": "proxies",
+      "label": "HTTP/1.1 chunked"
+    },
+    {
+      "source": "ext:jan",
+      "target": "ext:exa-mcp",
+      "kind": "queries",
+      "label": "native web_search/web_fetch"
+    },
+    {
+      "source": "feat:agent-web",
+      "target": "ext:exa-mcp",
+      "kind": "queries",
+      "label": "Jan native tools"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "ext:ollama",
+      "kind": "queries",
+      "label": "/api/ps, /api/generate"
+    },
+    {
+      "source": "file:scripts/kiwix_mcp_server.py",
+      "target": "ext:kiwix-serve",
+      "kind": "queries",
+      "label": "via wikipedia_lookup"
+    },
+    {
+      "source": "file:scripts/show-installed-ollama-models.sh",
+      "target": "ext:ollama",
+      "kind": "queries",
+      "label": "ollama list"
+    },
+    {
+      "source": "file:scripts/web_search.py",
+      "target": "ext:exa-mcp",
+      "kind": "queries",
+      "label": "MCP Streamable HTTP",
+      "evidence": "web_search.py:30,53-105"
+    },
+    {
+      "source": "file:scripts/wikipedia_lookup.py",
+      "target": "ext:kiwix-serve",
+      "kind": "queries",
+      "label": "search + /content HTTP",
+      "evidence": "wikipedia_lookup.py:127-151"
+    },
+    {
+      "source": "fn:wikipedia_lookup.direct_article",
+      "target": "ext:kiwix-serve",
+      "kind": "queries",
+      "label": "/content/<id>/A/<Title>"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "ext:kiwix-serve",
+      "kind": "queries",
+      "label": "direct_article + search_links"
+    },
+    {
+      "source": "fn:wikipedia_lookup.search_links",
+      "target": "ext:kiwix-serve",
+      "kind": "queries",
+      "label": "/search?pattern=..."
+    },
+    {
+      "source": "fn:ai-switch.find_zim",
+      "target": "ext:zim",
+      "kind": "reads",
+      "label": "AI_ZIM or ~/Downloads/Wikipedia/*.zim"
+    },
+    {
+      "source": "fn:file_mcp_server.do_read",
+      "target": "ext:ai-workspace",
+      "kind": "reads",
+      "label": "file"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ensure_server",
+      "target": "ext:zim",
+      "kind": "reads",
+      "label": "ARCHIVE path"
+    },
+    {
+      "source": "file:scripts/file_mcp_server.py",
+      "target": "ext:ai-workspace",
+      "kind": "reads-writes",
+      "label": "all seven tools"
+    },
+    {
+      "source": "file:scripts/tool_gate_proxy.py",
+      "target": "ext:ai-workspace",
+      "kind": "reads-writes",
+      "label": "file_action + /write + /edit"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "feat:edit",
+      "kind": "recognizes",
+      "label": "COMMANDS"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "feat:find",
+      "kind": "recognizes",
+      "label": "COMMANDS"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "feat:info",
+      "kind": "recognizes",
+      "label": "COMMANDS"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "feat:ls",
+      "kind": "recognizes",
+      "label": "COMMANDS"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "feat:mkdir",
+      "kind": "recognizes",
+      "label": "COMMANDS"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "feat:read",
+      "kind": "recognizes",
+      "label": "COMMANDS"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "feat:web",
+      "kind": "recognizes",
+      "label": "COMMANDS"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "feat:wiki",
+      "kind": "recognizes",
+      "label": "COMMANDS"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "feat:write",
+      "kind": "recognizes",
+      "label": "COMMANDS"
+    },
+    {
+      "source": "cfg:mcp",
+      "target": "file:scripts/file_mcp_server.py",
+      "kind": "registers",
+      "label": "server 'files' (active:false)",
+      "evidence": "jan-config/mcp_config.json:78-91"
+    },
+    {
+      "source": "cfg:mcp",
+      "target": "file:scripts/kiwix_mcp_server.py",
+      "kind": "registers",
+      "label": "server 'kiwix-wikipedia' (active:false)",
+      "evidence": "jan-config/mcp_config.json:65-77"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "port:11435",
+      "kind": "requests",
+      "label": "POST /v1/chat/completions"
+    },
+    {
+      "source": "fn:ai-switch.ask_raw",
+      "target": "port:11435",
+      "kind": "requests",
+      "label": "POST /v1/chat/completions"
+    },
+    {
+      "source": "fn:ai-switch.model_loaded",
+      "target": "ext:ollama",
+      "kind": "requests",
+      "label": "/api/ps"
+    },
+    {
+      "source": "fn:ai-switch.preload",
+      "target": "ext:ollama",
+      "kind": "requests",
+      "label": "/api/generate"
+    },
+    {
+      "source": "fn:ai-switch.unload_models",
+      "target": "ext:ollama",
+      "kind": "requests",
+      "label": "/api/generate keep_alive=0"
+    },
+    {
+      "source": "fn:tool_gate_proxy.ask_model",
+      "target": "ext:ollama",
+      "kind": "requests",
+      "label": "POST /v1/chat/completions"
+    },
+    {
+      "source": "fn:tool_gate_proxy.stream_model",
+      "target": "ext:ollama",
+      "kind": "requests",
+      "label": "POST /api/chat (NDJSON)"
+    },
+    {
+      "source": "fn:tool_gate_proxy.warm_model",
+      "target": "ext:ollama",
+      "kind": "requests",
+      "label": "POST /api/generate keep_alive"
+    },
+    {
+      "source": "fn:web_search.McpSession._post",
+      "target": "ext:exa-mcp",
+      "kind": "requests",
+      "label": "JSON-RPC over HTTPS"
+    },
+    {
+      "source": "fn:file_mcp_server.resolve",
+      "target": "ext:ai-workspace",
+      "kind": "resolves",
+      "label": "AGENT_WORKSPACE"
+    },
+    {
+      "source": "fn:tool_gate_proxy.workspace_path",
+      "target": "ext:ai-workspace",
+      "kind": "resolves",
+      "label": "AGENT_WORKSPACE"
+    },
+    {
+      "source": "file:scripts/show-installed-ollama-models.sh",
+      "target": "ext:quickshell-ai",
+      "kind": "returns",
+      "label": "JSON array"
+    },
+    {
+      "source": "ext:jan",
+      "target": "ext:jan-model",
+      "kind": "runs",
+      "label": "llamacpp"
+    },
+    {
+      "source": "ext:quickshell-ai",
+      "target": "file:scripts/show-installed-ollama-models.sh",
+      "kind": "runs",
+      "label": "model list refresh"
+    },
+    {
+      "source": "ext:quickshell-aichat",
+      "target": "file:scripts/wikipedia_lookup.py",
+      "kind": "runs",
+      "label": "python3 wikipedia_lookup.py"
+    },
+    {
+      "source": "svc:ollama-tool-gate",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "runs",
+      "label": "ExecStart",
+      "evidence": "systemd/ollama-tool-gate.service:9"
+    },
+    {
+      "source": "cfg:settings",
+      "target": "ext:ollama-model-lfm2",
+      "kind": "selects",
+      "label": "selectedModel"
+    },
+    {
+      "source": "port:11435",
+      "target": "file:scripts/tool_gate_proxy.py",
+      "kind": "served-by",
+      "label": "proxy listen socket"
+    },
+    {
+      "source": "ext:kiwix-serve",
+      "target": "ext:zim",
+      "kind": "serves",
+      "label": "ZIM archive"
+    },
+    {
+      "source": "fn:ai-switch.start_kiwix",
+      "target": "ext:kiwix-serve",
+      "kind": "spawns",
+      "label": "nohup kiwix-serve"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ensure_server",
+      "target": "ext:kiwix-serve",
+      "kind": "spawns",
+      "label": "if :8181 is closed"
+    },
+    {
+      "source": "ext:flatpak-spawn",
+      "target": "file:scripts/file_mcp_server.py",
+      "kind": "starts",
+      "label": "host /usr/bin/python3"
+    },
+    {
+      "source": "ext:flatpak-spawn",
+      "target": "file:scripts/kiwix_mcp_server.py",
+      "kind": "starts",
+      "label": "host /usr/bin/python3"
+    },
+    {
+      "source": "fn:ai-switch.cmd_on",
+      "target": "svc:ollama",
+      "kind": "starts",
+      "label": "systemctl --user start"
+    },
+    {
+      "source": "fn:ai-switch.cmd_on",
+      "target": "svc:ollama-tool-gate",
+      "kind": "starts",
+      "label": "systemctl --user start"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "ext:kiwix-serve",
+      "kind": "starts-stops",
+      "label": "kiwix-serve PID file"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "svc:ollama",
+      "kind": "starts-stops",
+      "label": "systemctl --user"
+    },
+    {
+      "source": "file:scripts/ai-switch.sh",
+      "target": "svc:ollama-tool-gate",
+      "kind": "starts-stops",
+      "label": "systemctl --user"
+    },
+    {
+      "source": "fn:ai-switch.cmd_off",
+      "target": "svc:ollama",
+      "kind": "stops",
+      "label": "systemctl --user stop"
+    },
+    {
+      "source": "fn:ai-switch.cmd_off",
+      "target": "svc:ollama-tool-gate",
+      "kind": "stops",
+      "label": "systemctl --user stop"
+    },
+    {
+      "source": "fn:ai-switch.stop_kiwix",
+      "target": "ext:kiwix-serve",
+      "kind": "stops",
+      "label": "PID file"
+    },
+    {
+      "source": "ext:ai-cli",
+      "target": "file:scripts/ai-switch.sh",
+      "kind": "symlink",
+      "label": "~/.local/bin/ai"
+    },
+    {
+      "source": "ext:user",
+      "target": "ext:ai-cli",
+      "kind": "uses",
+      "label": "runs ai on/ask/chat"
+    },
+    {
+      "source": "ext:user",
+      "target": "ext:jan",
+      "kind": "uses",
+      "label": "types a prompt"
+    },
+    {
+      "source": "fn:file_mcp_server.call_tool",
+      "target": "const:file_mcp_server.HANDLERS",
+      "kind": "uses",
+      "label": "L237"
+    },
+    {
+      "source": "fn:file_mcp_server.do_find",
+      "target": "const:file_mcp_server.MAX_FIND",
+      "kind": "uses",
+      "label": "L126"
+    },
+    {
+      "source": "fn:file_mcp_server.do_read",
+      "target": "const:file_mcp_server.MAX_READ",
+      "kind": "uses",
+      "label": "L64"
+    },
+    {
+      "source": "fn:file_mcp_server.do_write",
+      "target": "const:file_mcp_server.ROOT",
+      "kind": "uses",
+      "label": "L74"
+    },
+    {
+      "source": "fn:file_mcp_server.handle",
+      "target": "const:file_mcp_server.PROTOCOL_VERSION",
+      "kind": "uses",
+      "label": "L256"
+    },
+    {
+      "source": "fn:file_mcp_server.handle",
+      "target": "const:file_mcp_server.SERVER_INFO",
+      "kind": "uses",
+      "label": "L258"
+    },
+    {
+      "source": "fn:file_mcp_server.handle",
+      "target": "const:file_mcp_server.TOOLS",
+      "kind": "uses",
+      "label": "L264"
+    },
+    {
+      "source": "fn:file_mcp_server.resolve",
+      "target": "const:file_mcp_server.ROOT",
+      "kind": "uses",
+      "label": "L33"
+    },
+    {
+      "source": "fn:kiwix_mcp_server.handle",
+      "target": "const:kiwix_mcp_server.PROTOCOL_VERSION",
+      "kind": "uses",
+      "label": "L51"
+    },
+    {
+      "source": "fn:kiwix_mcp_server.handle",
+      "target": "const:kiwix_mcp_server.SERVER_INFO",
+      "kind": "uses",
+      "label": "L53"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "const:tool_gate_proxy.HOP_HEADERS",
+      "kind": "uses",
+      "label": "L855"
+    },
+    {
+      "source": "fn:tool_gate_proxy.Proxy._forward",
+      "target": "const:tool_gate_proxy.UPSTREAM",
+      "kind": "uses",
+      "label": "L838"
+    },
+    {
+      "source": "fn:tool_gate_proxy.ask_model",
+      "target": "const:tool_gate_proxy.UPSTREAM",
+      "kind": "uses",
+      "label": "L214"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "const:tool_gate_proxy.COMMANDS",
+      "kind": "uses",
+      "label": "L639"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "const:tool_gate_proxy.WEB_HINT",
+      "kind": "uses",
+      "label": "L669"
+    },
+    {
+      "source": "fn:tool_gate_proxy.filter_payload",
+      "target": "const:tool_gate_proxy.WEB_TOOLS",
+      "kind": "uses",
+      "label": "L675"
+    },
+    {
+      "source": "fn:tool_gate_proxy.main",
+      "target": "const:tool_gate_proxy.LISTEN",
+      "kind": "uses",
+      "label": "L890"
+    },
+    {
+      "source": "fn:tool_gate_proxy.main",
+      "target": "const:tool_gate_proxy.UPSTREAM",
+      "kind": "uses",
+      "label": "L892"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "const:tool_gate_proxy.COMMANDS",
+      "kind": "uses",
+      "label": "L90"
+    },
+    {
+      "source": "fn:tool_gate_proxy.parse_command",
+      "target": "const:tool_gate_proxy.FILE_PATTERN",
+      "kind": "uses",
+      "label": "L106"
+    },
+    {
+      "source": "fn:tool_gate_proxy.run_internal",
+      "target": "const:tool_gate_proxy.USAGE",
+      "kind": "uses",
+      "label": "L475"
+    },
+    {
+      "source": "fn:tool_gate_proxy.stream_model",
+      "target": "const:tool_gate_proxy.UPSTREAM",
+      "kind": "uses",
+      "label": "L244"
+    },
+    {
+      "source": "fn:tool_gate_proxy.warm_model",
+      "target": "const:tool_gate_proxy.UPSTREAM",
+      "kind": "uses",
+      "label": "L284"
+    },
+    {
+      "source": "fn:tool_gate_proxy.web_answer",
+      "target": "const:tool_gate_proxy.ANSWER_TOKENS",
+      "kind": "uses",
+      "label": "L443"
+    },
+    {
+      "source": "fn:tool_gate_proxy.web_answer",
+      "target": "const:tool_gate_proxy.USAGE",
+      "kind": "uses",
+      "label": "L428"
+    },
+    {
+      "source": "fn:tool_gate_proxy.web_answer",
+      "target": "const:tool_gate_proxy.WEB_COUNT",
+      "kind": "uses",
+      "label": "L430"
+    },
+    {
+      "source": "fn:tool_gate_proxy.web_answer",
+      "target": "const:tool_gate_proxy.WEB_FETCH",
+      "kind": "uses",
+      "label": "L430"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "const:tool_gate_proxy.ANSWER_TOKENS",
+      "kind": "uses",
+      "label": "L397"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "const:tool_gate_proxy.WIKI_BUDGET",
+      "kind": "uses",
+      "label": "L395"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_answer",
+      "target": "const:tool_gate_proxy.WIKI_SYSTEM",
+      "kind": "uses",
+      "label": "L396"
+    },
+    {
+      "source": "fn:tool_gate_proxy.wiki_structure_question",
+      "target": "const:tool_gate_proxy.WIKI_STRUCTURE_WORDS",
+      "kind": "uses",
+      "label": "L360"
+    },
+    {
+      "source": "fn:web_search.McpSession.__init__",
+      "target": "const:web_search.MCP_URL",
+      "kind": "uses",
+      "label": "L45"
+    },
+    {
+      "source": "fn:web_search.McpSession.__init__",
+      "target": "const:web_search.TIMEOUT",
+      "kind": "uses",
+      "label": "L45"
+    },
+    {
+      "source": "fn:web_search.McpSession._post",
+      "target": "const:web_search.UA",
+      "kind": "uses",
+      "label": "L62"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ArticleParser.handle_starttag",
+      "target": "const:wikipedia_lookup.SKIP_CLASSES",
+      "kind": "uses",
+      "label": "L90"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ArticleParser.handle_starttag",
+      "target": "const:wikipedia_lookup.SKIP_TAGS",
+      "kind": "uses",
+      "label": "L88"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ArticleParser.handle_starttag",
+      "target": "const:wikipedia_lookup.VOID_TAGS",
+      "kind": "uses",
+      "label": "L92"
+    },
+    {
+      "source": "fn:wikipedia_lookup.context_for",
+      "target": "const:wikipedia_lookup.STOPWORDS",
+      "kind": "uses",
+      "label": "L512"
+    },
+    {
+      "source": "fn:wikipedia_lookup.direct_article",
+      "target": "const:wikipedia_lookup.BASE",
+      "kind": "uses",
+      "label": "L270"
+    },
+    {
+      "source": "fn:wikipedia_lookup.direct_article",
+      "target": "const:wikipedia_lookup.CONTENT",
+      "kind": "uses",
+      "label": "L270"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ensure_server",
+      "target": "const:wikipedia_lookup.ARCHIVE",
+      "kind": "uses",
+      "label": "L141"
+    },
+    {
+      "source": "fn:wikipedia_lookup.ensure_server",
+      "target": "const:wikipedia_lookup.BASE",
+      "kind": "uses",
+      "label": "L134"
+    },
+    {
+      "source": "fn:wikipedia_lookup.is_boilerplate",
+      "target": "const:wikipedia_lookup.BOILERPLATE_SECTIONS",
+      "kind": "uses",
+      "label": "L394"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "const:wikipedia_lookup.EXCERPT_CHARS",
+      "kind": "uses",
+      "label": "L447"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup",
+      "target": "const:wikipedia_lookup.MAX_RESULTS",
+      "kind": "uses",
+      "label": "L480"
+    },
+    {
+      "source": "fn:wikipedia_lookup.lookup#499",
+      "target": "const:wikipedia_lookup.EXCERPT_CHARS",
+      "kind": "uses",
+      "label": "L499"
+    },
+    {
+      "source": "fn:wikipedia_lookup.relevance",
+      "target": "const:wikipedia_lookup.LOW_VALUE_TITLES",
+      "kind": "uses",
+      "label": "L247"
+    },
+    {
+      "source": "fn:wikipedia_lookup.search_links",
+      "target": "const:wikipedia_lookup.BASE",
+      "kind": "uses",
+      "label": "L304"
+    },
+    {
+      "source": "fn:wikipedia_lookup.search_links",
+      "target": "const:wikipedia_lookup.CONTENT",
+      "kind": "uses",
+      "label": "L305"
+    },
+    {
+      "source": "fn:file_mcp_server.do_edit",
+      "target": "ext:ai-workspace",
+      "kind": "writes",
+      "label": "file + .bak"
+    },
+    {
+      "source": "fn:file_mcp_server.do_write",
+      "target": "ext:ai-workspace",
+      "kind": "writes",
+      "label": "new file"
+    }
+  ]
+}

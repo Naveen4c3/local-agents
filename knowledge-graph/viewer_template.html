@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>local-ai — Codebase Knowledge Graph</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --bg-soft: #111820;
+    --panel: #0f151d;
+    --border: #243040;
+    --text: #d7e0ea;
+    --muted: #8494a7;
+    --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(circle at 30% 10%, #14202d 0%, var(--bg) 55%);
+    color: var(--text);
+    font: 13px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  #app { display: flex; flex-direction: column; height: 100vh; }
+
+  header {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 12px 18px; border-bottom: 1px solid var(--border);
+    background: rgba(11, 15, 20, .82); backdrop-filter: blur(8px); z-index: 5;
+  }
+  .brand { min-width: 240px; }
+  .brand h1 { margin: 0; font-size: 15px; letter-spacing: .2px; }
+  .brand p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+  .search {
+    position: relative; flex: 1 1 260px; max-width: 420px;
+  }
+  .search input {
+    width: 100%; padding: 8px 30px 8px 11px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+    outline: none; font: inherit;
+  }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(88,166,255,.18); }
+  .search .clear {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    border: 0; background: transparent; color: var(--muted); cursor: pointer;
+    font-size: 16px; padding: 2px 6px; display: none;
+  }
+  .search.has-value .clear { display: block; }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; }
+  .presets button, .ghost {
+    border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+    padding: 7px 11px; border-radius: 7px; cursor: pointer; font: inherit;
+  }
+  .presets button:hover, .ghost:hover { border-color: #3b4b60; background: #16202b; }
+  .presets button.active { border-color: var(--accent); color: #cfe6ff; background: rgba(88,166,255,.12); }
+  .stats { color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+  #main { position: relative; flex: 1; min-height: 0; display: flex; min-width: 0; }
+  #graph { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  #graph.dragging { cursor: grabbing; }
+  #graph.dragging-node { cursor: move; }
+
+  #panel {
+    width: 340px; flex: 0 0 340px; border-left: 1px solid var(--border);
+    background: rgba(15, 21, 29, .94); overflow-y: auto; padding: 16px;
+  }
+  #panel.hidden { display: none; }
+  #panel h2 { margin: 0 0 6px; font-size: 16px; word-break: break-word; }
+  #panel .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px; }
+  #panel .badge {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .6px;
+    padding: 3px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted);
+  }
+  #panel p { margin: 8px 0; color: #b8c6d6; }
+  #panel .loc { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  #panel h3 { margin: 16px 0 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .7px; }
+  #panel ul { list-style: none; padding: 0; margin: 0; }
+  #panel li { margin: 2px 0; }
+  #panel li button {
+    width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+    color: var(--text); padding: 5px 6px; border-radius: 6px; cursor: pointer; font: inherit;
+  }
+  #panel li button:hover { background: #16202b; border-color: var(--border); }
+  #panel .arrow { color: var(--muted); font-family: ui-monospace, monospace; }
+  #panel .rel { color: var(--muted); font-size: 11px; margin-left: 4px; }
+  #panel .empty { color: var(--muted); font-style: italic; }
+
+  #legend {
+    position: absolute; left: 14px; bottom: 14px; z-index: 10;
+    display: flex; gap: 6px; flex-wrap: wrap; max-width: min(760px, calc(100% - 380px));
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px;
+    background: rgba(11, 15, 20, .82); backdrop-filter: blur(6px);
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    padding: 3px 6px; border-radius: 6px; font: inherit; font-size: 11px;
+  }
+  .chip:hover { border-color: var(--border); color: var(--text); }
+  .chip.off { opacity: .35; text-decoration: line-through; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .hint {
+    position: absolute; right: 356px; bottom: 16px; color: var(--muted); font-size: 11px;
+    background: rgba(11,15,20,.7); padding: 4px 8px; border-radius: 6px; pointer-events: none;
+  }
+  #panel.hidden ~ .hint { right: 16px; }
+
+  text { user-select: none; pointer-events: none; fill: #c9d6e4; paint-order: stroke; stroke: #0b0f14; stroke-width: 2.4px; stroke-linejoin: round; }
+  .node { cursor: pointer; }
+  .node circle { stroke: #0b0f14; }
+  .node:hover circle { stroke: #e6f1ff; }
+  .node.dimmed { opacity: .14; }
+  .node.neighbor circle { stroke: #e6f1ff; stroke-width: 2; }
+  .node.selected circle { stroke: #fff; stroke-width: 2.6; }
+  .edge { stroke: #3b4252; opacity: .55; }
+  .edge.dimmed { opacity: .05; }
+  .edge.active { opacity: .95; }
+  .edge.hidden { display: none; }
+
+  @media (max-width: 900px) {
+    #panel { position: absolute; right: 0; top: 0; bottom: 0; z-index: 6; box-shadow: -10px 0 30px rgba(0,0,0,.4); }
+    #legend { max-width: calc(100% - 28px); }
+    .hint { display: none; }
+    .stats { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>local-ai · Codebase Knowledge Graph</h1>
+      <p>files → features → functions → services. Click a node to explore.</p>
+    </div>
+    <div class="search" id="searchBox">
+      <input id="search" type="search" placeholder="Search files, functions, services…" autocomplete="off" spellcheck="false">
+      <button class="clear" id="clearSearch" title="Clear">×</button>
+    </div>
+    <div class="presets" id="presets">
+      <button data-preset="system">System</button>
+      <button data-preset="modules">Modules</button>
+      <button data-preset="code">Code</button>
+      <button data-preset="all">All</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div id="main">
+    <svg id="graph" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="strokeWidth">
+          <path d="M 0 0 L 8 4 L 0 8 z" fill="#7d8ea3"></path>
+        </marker>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.5" result="b"></feGaussianBlur>
+          <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+        </filter>
+      </defs>
+      <g id="scene">
+        <g id="edges"></g>
+        <g id="nodes"></g>
+      </g>
+    </svg>
+
+    <aside id="panel">
+      <div id="panelBody">
+        <h2>Codebase Knowledge Graph</h2>
+        <p>This is a map of the <strong>local-ai</strong> project. Each node is a file, feature, function, service, config or external dependency. Each arrow is a real relationship: <em>calls</em>, <em>imports</em>, <em>configures</em>, <em>queries</em>, <em>runs</em>, and so on.</p>
+        <h3>How to zoom</h3>
+        <ul>
+          <li><strong>System</strong> — the runtime picture: Jan, proxy, Ollama, Kiwix, Exa.</li>
+          <li><strong>Modules</strong> — files and classes, plus system nodes.</li>
+          <li><strong>Code</strong> — every function and constant, with call edges.</li>
+        </ul>
+        <p class="loc">Scroll to zoom · drag the background to pan · drag a node to pin it · click a node for details.</p>
+      </div>
+    </aside>
+    <div class="hint">Scroll to zoom · drag to pan · click a node</div>
+    <div id="legend"></div>
+  </div>
+</div>
+
+<script>
+const GRAPH = __GRAPH_JSON__;
+
+const KIND_COLORS = {
+  file:      '#4f8cff',
+  feature:   '#ffb020',
+  function:  '#3fb950',
+  class:     '#2aa198',
+  constant:  '#8b949e',
+  external:  '#f85149',
+  service:   '#bc8cff',
+  port:      '#39c5cf',
+  config:    '#d29922',
+  doc:       '#7d8590',
+  model:     '#e3b341',
+  data:      '#98c379',
+};
+const EDGE_COLORS = {
+  contains:  '#33404f',
+  calls:     '#58a6ff',
+  instantiates: '#2aa198',
+  imports:   '#d2a8ff',
+  uses:      '#6e7681',
+  configures:'#ffa657',
+  documents: '#8b949e',
+  mirrors:   '#f778ba',
+  requests:  '#56d4dd',
+  queries:   '#56d4dd',
+  proxies:   '#56d4dd',
+  'passes-through': '#ffb020',
+  'handled-by': '#ffb020',
+  'implemented-in': '#ffb020',
+  recognizes:'#ffb020',
+  runs:      '#bc8cff',
+  starts:    '#bc8cff',
+  stops:     '#bc8cff',
+  spawns:    '#bc8cff',
+  'starts-stops': '#bc8cff',
+  listens:   '#39c5cf',
+  'served-by':'#39c5cf',
+  serves:    '#39c5cf',
+  execs:     '#bc8cff',
+  defines:   '#bc8cff',
+  delegates: '#d2a8ff',
+  caches:    '#d2a8ff',
+  alternative:'#f778ba',
+  loads:     '#e3b341',
+  preloads:  '#e3b341',
+  selects:   '#e3b341',
+  generates: '#e3b341',
+  'generates-with': '#e3b341',
+  'reads-writes': '#98c379',
+  reads:     '#98c379',
+  writes:    '#98c379',
+  resolves:  '#98c379',
+  returns:   '#8b949e',
+  instructs: '#d29922',
+  describes: '#d29922',
+  approves:  '#d29922',
+  launches:  '#bc8cff',
+  'launches-via': '#bc8cff',
+  registers: '#d29922',
+  orders:    '#bc8cff',
+  manages:   '#bc8cff',
+  symlink:   '#8b949e',
+  connects:  '#56d4dd',
+};
+const EDGE_LENGTH = {
+  contains: 46,
+  calls: 82,
+  instantiates: 78,
+  imports: 92,
+  uses: 70,
+  configures: 155,
+  documents: 175,
+  mirrors: 160,
+  instructs: 155,
+  describes: 115,
+  registers: 160,
+  approves: 150,
+  manages: 130,
+  orders: 120,
+  requests: 110,
+  queries: 110,
+  'handled-by': 70,
+  'passes-through': 90,
+  recognizes: 70,
+  runs: 90,
+  'starts-stops': 110,
+  starts: 90,
+  stops: 90,
+  spawns: 100,
+  reads: 90,
+  writes: 90,
+  'reads-writes': 100,
+  loads: 100,
+  preloads: 100,
+  selects: 100,
+};
+
+const LAYER_RADIUS = { system: 1.0, module: 0.64, code: 0.36 };
+const ANCHOR_KINDS = new Set(['file','external','config','doc','service']);
+const ALWAYS_LABEL = new Set(['file','feature','external','service','config','doc','port','model','class']);
+const ALL_KINDS = Array.from(new Set(GRAPH.nodes.map(n => n.kind))).sort();
+
+const PRESETS = {
+  system:  ['external','service','port','model','file','feature','config','doc'],
+  modules: ['external','service','port','model','file','feature','config','doc','class'],
+  code:    ALL_KINDS.filter(k => k !== 'constant'),
+  all:     ALL_KINDS.slice(),
+};
+
+// ------------------------------------------------------------------ data
+const nodes = GRAPH.nodes.map(n => ({ ...n, x: 0, y: 0, vx: 0, vy: 0, pinned: false }));
+const byId = new Map(nodes.map(n => [n.id, n]));
+const edges = GRAPH.edges
+  .filter(e => byId.has(e.source) && byId.has(e.target))
+  .map((e, i) => ({ ...e, i }));
+
+const adjacency = new Map(nodes.map(n => [n.id, []]));
+for (const e of edges) {
+  adjacency.get(e.source).push({ edge: e, other: e.target, dir: 'out' });
+  adjacency.get(e.target).push({ edge: e, other: e.source, dir: 'in' });
+}
+
+// ------------------------------------------------------------------ dom
+const svg = document.getElementById('graph');
+const scene = document.getElementById('scene');
+const edgesLayer = document.getElementById('edges');
+const nodesLayer = document.getElementById('nodes');
+const panel = document.getElementById('panel');
+const panelBody = document.getElementById('panelBody');
+const stats = document.getElementById('stats');
+const legend = document.getElementById('legend');
+const searchInput = document.getElementById('search');
+const searchBox = document.getElementById('searchBox');
+const clearSearch = document.getElementById('clearSearch');
+
+let W = 1000, H = 700;
+let scale = 0.8, ox = 0, oy = 0;
+let visibleKinds = new Set(PRESETS.system);
+let selectedId = null;
+let query = '';
+let simAlpha = 0;
+let raf = 0;
+
+const nodeEls = new Map();
+const edgeEls = new Map();
+
+// ------------------------------------------------------------------ layout
+function mulberry32(seed) {
+  return function () {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function initialLayout() {
+  const rand = mulberry32(20261204);
+  const R = Math.min(W, H) * 0.46;
+  for (const n of nodes) {
+    const ring = LAYER_RADIUS[n.layer] ?? 0.5;
+    const angle = rand() * Math.PI * 2;
+    const jitter = 0.65 + rand() * 0.7;
+    n.x = Math.cos(angle) * R * ring * jitter;
+    n.y = Math.sin(angle) * R * ring * jitter;
+    n.vx = 0; n.vy = 0;
+  }
+}
+
+function visibleNodes() {
+  return nodes.filter(n => visibleKinds.has(n.kind));
+}
+
+function simulate(iterations = 340) {
+  const vis = visibleNodes();
+  if (!vis.length) return;
+  const vset = new Set(vis.map(n => n.id));
+  const es = edges.filter(e => vset.has(e.source) && vset.has(e.target));
+  const R = Math.min(W, H) * 0.46;
+  const REP = 3600;
+  const SPRING = 0.018;
+  const DAMP = 0.82;
+
+  for (let it = 0; it < iterations; it++) {
+    // repulsion (O(n^2), n is small enough)
+    for (let i = 0; i < vis.length; i++) {
+      const a = vis[i];
+      for (let j = i + 1; j < vis.length; j++) {
+        const b = vis[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d2 = dx * dx + dy * dy;
+        if (d2 < 1) { d2 = 1; dx = (Math.random() - 0.5); dy = (Math.random() - 0.5); }
+        const d = Math.sqrt(d2);
+        const hub = (a.degree > 8 || b.degree > 8) ? 1.8 : 1;
+        const anchor = ANCHOR_KINDS.has(a.kind) && ANCHOR_KINDS.has(b.kind) ? 1.6 : 1;
+        const f = Math.min(REP / d2, 18) * hub * anchor;
+        const fx = (dx / d) * f, fy = (dy / d) * f;
+        a.vx -= fx; a.vy -= fy;
+        b.vx += fx; b.vy += fy;
+      }
+    }
+    // springs
+    for (const e of es) {
+      const a = byId.get(e.source), b = byId.get(e.target);
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.hypot(dx, dy) || 0.001;
+      const desired = EDGE_LENGTH[e.kind] ?? 95;
+      const f = (d - desired) * SPRING;
+      const fx = (dx / d) * f, fy = (dy / d) * f;
+      a.vx += fx; a.vy += fy;
+      b.vx -= fx; b.vy -= fy;
+    }
+    // gravity + layer ring
+    for (const n of vis) {
+      if (n.pinned) { n.vx = 0; n.vy = 0; continue; }
+      n.vx -= n.x * 0.0016;
+      n.vy -= n.y * 0.0016;
+      const target = R * (LAYER_RADIUS[n.layer] ?? 0.5);
+      const d = Math.hypot(n.x, n.y) || 1;
+      const pull = (d - target) * 0.004;
+      n.vx -= (n.x / d) * pull;
+      n.vy -= (n.y / d) * pull;
+      n.vx *= DAMP; n.vy *= DAMP;
+      const speed = Math.hypot(n.vx, n.vy);
+      if (speed > 12) { n.vx = (n.vx / speed) * 12; n.vy = (n.vy / speed) * 12; }
+      n.x += n.vx; n.y += n.vy;
+    }
+  }
+}
+
+// ------------------------------------------------------------------ render
+function radiusFor(n) {
+  const base = n.kind === 'file' ? 8 : n.kind === 'feature' ? 7 : n.kind === 'external' ? 7 : 4;
+  return Math.min(20, base + Math.sqrt(n.degree || 0) * 1.5);
+}
+
+function labelAbove(n) {
+  return n.kind === 'config' || n.kind === 'doc';
+}
+
+function labelDy(n) {
+  return labelAbove(n) ? -(radiusFor(n) + 7) : radiusFor(n) + 12;
+}
+
+function buildDom() {
+  for (const e of edges) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('class', 'edge');
+    line.setAttribute('stroke', EDGE_COLORS[e.kind] || '#6e7681');
+    line.setAttribute('stroke-width', e.kind === 'contains' ? '0.8' : '1.1');
+    line.setAttribute('marker-end', 'url(#arrow)');
+    line.setAttribute('vector-effect', 'non-scaling-stroke');
+    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    title.textContent = `${byId.get(e.source).label} —${e.kind}→ ${byId.get(e.target).label}${e.label ? ' · ' + e.label : ''}`;
+    line.appendChild(title);
+    edgesLayer.appendChild(line);
+    edgeEls.set(e.i, line);
+  }
+
+  for (const n of nodes) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'node');
+    g.dataset.id = n.id;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', radiusFor(n));
+    c.setAttribute('fill', KIND_COLORS[n.kind] || '#8b949e');
+    c.setAttribute('stroke-width', '1.5');
+    c.setAttribute('vector-effect', 'non-scaling-stroke');
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('dy', labelDy(n));
+    t.textContent = n.label;
+    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    title.textContent = `${n.label}\n${n.kind} · ${n.layer}${n.file ? '\n' + n.file + (n.line ? ':' + n.line : '') : ''}\n${n.description || ''}`;
+    g.appendChild(c); g.appendChild(t); g.appendChild(title);
+    nodesLayer.appendChild(g);
+    nodeEls.set(n.id, { g, c, t, r: radiusFor(n) });
+
+    g.addEventListener('pointerdown', ev => startNodeDrag(ev, n));
+    g.addEventListener('click', ev => { ev.stopPropagation(); selectNode(n.id); });
+    g.addEventListener('dblclick', ev => {
+      ev.stopPropagation();
+      n.pinned = false;
+      n.vx = 0; n.vy = 0;
+      simulate(80);
+      renderPositions();
+    });
+  }
+}
+
+function updateVisibility() {
+  const vset = new Set(visibleNodes().map(n => n.id));
+  for (const [id, el] of nodeEls) {
+    const n = byId.get(id);
+    el.g.style.display = visibleKinds.has(n.kind) ? '' : 'none';
+  }
+  for (const e of edges) {
+    const el = edgeEls.get(e.i);
+    el.classList.toggle('hidden', !(vset.has(e.source) && vset.has(e.target)));
+  }
+  const shown = vset.size;
+  stats.textContent = `${shown} / ${nodes.length} nodes · ${edges.length} edges`;
+  updateLegendState();
+}
+
+function applyTransform() {
+  scene.setAttribute('transform', `translate(${ox} ${oy}) scale(${scale})`);
+  updateLabelStyles();
+  declutterLabels();
+}
+
+const LABEL_PRIORITY = {
+  file: 600, feature: 550, external: 500, service: 450, config: 400,
+  doc: 380, port: 360, model: 350, class: 300, function: 100, constant: 50,
+};
+
+function labelPriority(n) {
+  if (n.id === selectedId) return 1000;
+  if (selectedId && (adjacency.get(selectedId) || []).some(c => c.other === n.id)) return 900;
+  if (query.length > 1 && matches(n, query)) return 800;
+  return (LABEL_PRIORITY[n.kind] || 100) + Math.min(n.degree || 0, 25) * 2;
+}
+
+function declutterLabels() {
+  const items = [];
+  for (const n of nodes) {
+    const el = nodeEls.get(n.id);
+    if (!el || el.g.style.display === 'none' || el.t.style.display === 'none') continue;
+    // Estimate the screen-space label box (font is pinned to ~11px on screen).
+    const w = n.label.length * 5.8 + 6;
+    const h = 13;
+    const cx = ox + n.x * scale;
+    const baseY = oy + n.y * scale;
+    const cy = labelAbove(n)
+      ? baseY - h - (radiusFor(n) + 2) * scale
+      : baseY + (radiusFor(n) + 4) * scale;
+    items.push({ el, x: cx - w / 2, y: cy, w, h, pr: labelPriority(n) });
+  }
+  items.sort((a, b) => b.pr - a.pr);
+  const accepted = [];
+  for (const it of items) {
+    const clash = accepted.some(r =>
+      it.x < r.x + r.w && it.x + it.w > r.x &&
+      it.y < r.y + r.h && it.y + it.h > r.y
+    );
+    if (clash) it.el.t.style.display = 'none';
+    else accepted.push(it);
+  }
+}
+
+function updateLabelStyles() {
+  const focus = focusSets();
+  for (const n of nodes) {
+    const el = nodeEls.get(n.id);
+    if (!el) continue;
+    const important = ALWAYS_LABEL.has(n.kind);
+    const show = important || scale > 1.05 || (n.degree || 0) >= 9 || focus.has(n.id);
+    el.t.style.display = show ? '' : 'none';
+    el.t.style.fontSize = `${11 / Math.max(scale, 0.2)}px`;
+  }
+}
+
+function renderPositions() {
+  for (const n of nodes) {
+    const el = nodeEls.get(n.id);
+    if (el) el.g.setAttribute('transform', `translate(${n.x} ${n.y})`);
+  }
+  for (const e of edges) {
+    const a = byId.get(e.source), b = byId.get(e.target);
+    const el = edgeEls.get(e.i);
+    let dx = b.x - a.x, dy = b.y - a.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const ux = dx / d, uy = dy / d;
+    const ar = radiusFor(a) + 2, br = radiusFor(b) + 4;
+    el.setAttribute('x1', a.x + ux * ar); el.setAttribute('y1', a.y + uy * ar);
+    el.setAttribute('x2', b.x - ux * br); el.setAttribute('y2', b.y - uy * br);
+  }
+  applyTransform();
+}
+
+// ------------------------------------------------------------------ focus / selection
+function focusSets() {
+  const set = new Set();
+  if (selectedId) {
+    set.add(selectedId);
+    for (const { other } of adjacency.get(selectedId) || []) set.add(other);
+  }
+  if (query.length > 1) {
+    for (const n of nodes) if (matches(n, query)) set.add(n.id);
+  }
+  return set;
+}
+
+function matches(n, q) {
+  const hay = `${n.label} ${n.id} ${n.kind} ${n.description || ''} ${n.file || ''}`.toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(part => hay.includes(part));
+}
+
+function applyFocus() {
+  const focus = focusSets();
+  const active = selectedId || query.length > 1;
+  for (const n of nodes) {
+    const el = nodeEls.get(n.id);
+    if (!el) continue;
+    el.g.classList.toggle('selected', n.id === selectedId);
+    el.g.classList.toggle('neighbor', !!selectedId && focus.has(n.id) && n.id !== selectedId);
+    el.g.classList.toggle('dimmed', active && !focus.has(n.id));
+  }
+  for (const e of edges) {
+    const el = edgeEls.get(e.i);
+    const hit = active && focus.has(e.source) && focus.has(e.target) &&
+      (selectedId ? (e.source === selectedId || e.target === selectedId) : true);
+    el.classList.toggle('active', !!hit);
+    el.classList.toggle('dimmed', active && !hit);
+  }
+  updateLabelStyles();
+  declutterLabels();
+}
+
+function selectNode(id) {
+  selectedId = id;
+  const n = byId.get(id);
+  if (!n) return;
+  renderPanel(n);
+  panel.classList.remove('hidden');
+  applyFocus();
+}
+
+function clearSelection() {
+  selectedId = null;
+  panel.classList.add('hidden');
+  renderIntroPanel();
+  applyFocus();
+}
+
+function renderIntroPanel() {
+  panelBody.innerHTML = `
+    <h2>Codebase Knowledge Graph</h2>
+    <p>This is a map of the <strong>local-ai</strong> project. Each node is a file, feature, function, service, config or external dependency. Each arrow is a real relationship: <em>calls</em>, <em>imports</em>, <em>configures</em>, <em>queries</em>, <em>runs</em>, and so on.</p>
+    <h3>How to zoom</h3>
+    <ul>
+      <li><strong>System</strong> — Jan, proxy, Ollama, Kiwix, Exa and config.</li>
+      <li><strong>Modules</strong> — files and classes, plus system nodes.</li>
+      <li><strong>Code</strong> — every function and constant, with call edges.</li>
+    </ul>
+    <p class="loc">Scroll to zoom · drag the background to pan · drag a node to pin it · click a node for details.</p>`;
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+}
+
+function renderPanel(n) {
+  const conns = adjacency.get(n.id) || [];
+  const out = conns.filter(c => c.dir === 'out').sort((a, b) => a.edge.kind.localeCompare(b.edge.kind));
+  const inc = conns.filter(c => c.dir === 'in').sort((a, b) => a.edge.kind.localeCompare(b.edge.kind));
+  const loc = n.file ? `${esc(n.file)}${n.line ? ':' + n.line : ''}` : '';
+  const list = items => items.map(({ edge, other, dir }) => {
+    const o = byId.get(other);
+    return `<li><button data-goto="${esc(other)}"><span class="arrow">${dir === 'out' ? '→' : '←'}</span> ${esc(o.label)} <span class="rel">${esc(edge.kind)}${edge.label ? ' · ' + esc(edge.label) : ''}</span></button></li>`;
+  }).join('');
+
+  panelBody.innerHTML = `
+    <h2>${esc(n.label)}</h2>
+    <div class="badges">
+      <span class="badge" style="border-color:${KIND_COLORS[n.kind] || '#888'};color:${KIND_COLORS[n.kind] || '#888'}">${esc(n.kind)}</span>
+      <span class="badge">${esc(n.layer)}</span>
+      <span class="badge">${conns.length} links</span>
+    </div>
+    <p>${esc(n.description || 'No description.')}</p>
+    ${loc ? `<p class="loc">${loc}</p>` : ''}
+    <h3>Outgoing (${out.length})</h3>
+    ${out.length ? `<ul>${list(out)}</ul>` : '<p class="empty">none</p>'}
+    <h3>Incoming (${inc.length})</h3>
+    ${inc.length ? `<ul>${list(inc)}</ul>` : '<p class="empty">none</p>'}`;
+
+  panelBody.querySelectorAll('button[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.goto;
+      selectNode(id);
+      centerOn(byId.get(id));
+    });
+  });
+}
+
+function centerOn(n) {
+  if (!n) return;
+  const target = Math.max(scale, 0.9);
+  scale = target;
+  ox = W / 2 - n.x * scale;
+  oy = H / 2 - n.y * scale;
+  applyTransform();
+}
+
+// ------------------------------------------------------------------ pan / zoom / drag
+function resize() {
+  const rect = svg.getBoundingClientRect();
+  W = Math.max(320, rect.width);
+  H = Math.max(320, rect.height);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  applyTransform();
+}
+
+function fit() {
+  const vis = visibleNodes();
+  if (!vis.length) return;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const n of vis) {
+    const r = radiusFor(n);
+    minX = Math.min(minX, n.x - r); minY = Math.min(minY, n.y - r);
+    maxX = Math.max(maxX, n.x + r); maxY = Math.max(maxY, n.y + r);
+  }
+  const padX = 85, padTop = 70, padBottom = 110;
+  const bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);
+  scale = Math.min((W - padX * 2) / bw, (H - padTop - padBottom) / bh, 2.2);
+  scale = Math.max(scale, 0.18);
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  ox = W / 2 - cx * scale;
+  oy = padTop + (H - padTop - padBottom) / 2 - cy * scale;
+  applyTransform();
+}
+
+let dragging = false, dragMoved = false;
+let panStart = null;
+
+svg.addEventListener('pointerdown', ev => {
+  if (ev.target.closest('.node')) return;
+  dragging = true; dragMoved = false;
+  panStart = { x: ev.clientX, y: ev.clientY, ox, oy };
+  svg.classList.add('dragging');
+  svg.setPointerCapture(ev.pointerId);
+});
+
+svg.addEventListener('pointermove', ev => {
+  if (!dragging || !panStart) return;
+  const dx = ev.clientX - panStart.x, dy = ev.clientY - panStart.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true;
+  ox = panStart.ox + dx; oy = panStart.oy + dy;
+  applyTransform();
+});
+
+svg.addEventListener('pointerup', ev => {
+  if (dragging && !dragMoved) clearSelection();
+  dragging = false; panStart = null;
+  svg.classList.remove('dragging');
+  try { svg.releasePointerCapture(ev.pointerId); } catch (_) {}
+});
+
+svg.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  const rect = svg.getBoundingClientRect();
+  const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+  const worldX = (mx - ox) / scale, worldY = (my - oy) / scale;
+  const factor = Math.exp(-ev.deltaY * 0.0015);
+  const next = Math.min(4, Math.max(0.12, scale * factor));
+  if (next === scale) return;
+  scale = next;
+  ox = mx - worldX * scale;
+  oy = my - worldY * scale;
+  applyTransform();
+}, { passive: false });
+
+function startNodeDrag(ev, n) {
+  ev.stopPropagation();
+  ev.preventDefault();
+  const rect = svg.getBoundingClientRect();
+  const startX = ev.clientX, startY = ev.clientY;
+  const origX = n.x, origY = n.y;
+  let moved = false;
+  const el = nodeEls.get(n.id).g;
+  el.setPointerCapture(ev.pointerId);
+  svg.classList.add('dragging-node');
+
+  const move = e => {
+    const dx = (e.clientX - startX) / scale;
+    const dy = (e.clientY - startY) / scale;
+    if (Math.abs(dx) + Math.abs(dy) > 0.5) moved = true;
+    n.x = origX + dx; n.y = origY + dy;
+    n.vx = 0; n.vy = 0;
+    renderPositions();
+  };
+  const up = e => {
+    el.removeEventListener('pointermove', move);
+    el.removeEventListener('pointerup', up);
+    svg.classList.remove('dragging-node');
+    if (moved) { n.pinned = true; } else { selectNode(n.id); }
+    try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+  };
+  el.addEventListener('pointermove', move);
+  el.addEventListener('pointerup', up);
+}
+
+// ------------------------------------------------------------------ presets / legend / search
+function setPreset(name) {
+  visibleKinds = new Set(PRESETS[name] || ALL_KINDS);
+  document.querySelectorAll('#presets button').forEach(b => {
+    b.classList.toggle('active', b.dataset.preset === name);
+  });
+  if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+  updateVisibility();
+  simulate(280);
+  renderPositions();
+  fit();
+  applyFocus();
+}
+
+function buildLegend() {
+  for (const kind of ALL_KINDS) {
+    const count = nodes.filter(n => n.kind === kind).length;
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.dataset.kind = kind;
+    btn.innerHTML = `<span class="dot" style="background:${KIND_COLORS[kind] || '#888'}"></span>${kind} <span style="opacity:.6">${count}</span>`;
+    btn.addEventListener('click', () => {
+      if (visibleKinds.has(kind)) visibleKinds.delete(kind); else visibleKinds.add(kind);
+      document.querySelectorAll('#presets button').forEach(b => b.classList.remove('active'));
+      updateVisibility();
+      simulate(200);
+      renderPositions();
+      fit();
+      applyFocus();
+    });
+    legend.appendChild(btn);
+  }
+}
+
+function updateLegendState() {
+  legend.querySelectorAll('.chip').forEach(chip => {
+    chip.classList.toggle('off', !visibleKinds.has(chip.dataset.kind));
+  });
+}
+
+searchInput.addEventListener('input', () => {
+  query = searchInput.value.trim();
+  searchBox.classList.toggle('has-value', query.length > 0);
+  applyFocus();
+  if (query.length > 1) {
+    const hits = nodes.filter(n => matches(n, query));
+    stats.textContent = `${hits.length} match${hits.length === 1 ? '' : 'es'}`;
+  } else {
+    updateVisibility();
+  }
+});
+
+searchInput.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter') {
+    const hits = nodes.filter(n => matches(n, query));
+    if (hits.length) { selectNode(hits[0].id); centerOn(hits[0]); }
+  }
+  if (ev.key === 'Escape') { clearSearch.click(); }
+});
+
+clearSearch.addEventListener('click', () => {
+  searchInput.value = ''; query = '';
+  searchBox.classList.remove('has-value');
+  applyFocus(); updateVisibility();
+  searchInput.focus();
+});
+
+document.querySelectorAll('#presets button').forEach(btn => {
+  btn.addEventListener('click', () => setPreset(btn.dataset.preset));
+});
+
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape') { clearSelection(); searchInput.blur(); }
+});
+
+window.addEventListener('resize', () => {
+  const oldW = W, oldH = H;
+  resize();
+  ox += (W - oldW) / 2; oy += (H - oldH) / 2;
+  applyTransform();
+});
+
+// ------------------------------------------------------------------ boot
+resize();
+initialLayout();
+simulate(380);
+buildDom();
+buildLegend();
+const startPreset = (location.hash || '').replace('#', '');
+setPreset(PRESETS[startPreset] ? startPreset : 'system');
+renderIntroPanel();
+panel.classList.add('hidden');
+updateVisibility();
+renderPositions();
+fit();
+applyFocus();
+</script>
+</body>
+</html>
