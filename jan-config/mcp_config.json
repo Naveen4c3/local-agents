@@ -73,7 +73,7 @@
         "PYTHONUNBUFFERED": "1"
       },
       "type": "stdio",
-      "active": true
+      "active": false
     },
     "files": {
       "command": "/usr/bin/flatpak-spawn",
@@ -87,7 +87,7 @@
         "AGENT_WORKSPACE": "/home/naveen/AI-Workspace"
       },
       "type": "stdio",
-      "active": true
+      "active": false
     }
   },
   "mcpSettings": {

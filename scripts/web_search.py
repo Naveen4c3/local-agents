@@ -23,8 +23,9 @@ import json
 import os
 import re
 import sys
-import urllib.error
-import urllib.request
+import threading
+from http.client import HTTPConnection, HTTPSConnection, HTTPException
+from urllib.parse import urlparse
 
 MCP_URL = os.environ.get("EXA_MCP_URL", "https://mcp.exa.ai/mcp")
 TIMEOUT = float(os.environ.get("WEB_SEARCH_TIMEOUT", "40"))
@@ -46,6 +47,7 @@ class McpSession:
         self.timeout = timeout
         self.session_id = None
         self._next_id = 0
+        self._conn = None
 
     # -- transport -----------------------------------------------------
     def _post(self, payload: dict) -> dict | None:
@@ -58,6 +60,7 @@ class McpSession:
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
             "User-Agent": UA,
+            "Connection": "keep-alive",
         }
         if self.session_id:
             headers["Mcp-Session-Id"] = self.session_id
@@ -65,24 +68,32 @@ class McpSession:
         if api_key:
             headers["x-api-key"] = api_key
 
-        request = urllib.request.Request(
-            self.url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                self.session_id = (
-                    response.headers.get("Mcp-Session-Id") or self.session_id
-                )
-                content_type = response.headers.get("Content-Type", "")
+        target = urlparse(self.url)
+        path = (target.path or "/") + (("?" + target.query) if target.query else "")
+        body = json.dumps(payload).encode("utf-8")
+        for attempt in (0, 1):
+            if self._conn is None:
+                cls = HTTPSConnection if target.scheme == "https" else HTTPConnection
+                self._conn = cls(target.netloc, timeout=self.timeout)
+            try:
+                self._conn.request("POST", path, body=body, headers=headers)
+                response = self._conn.getresponse()
                 raw = response.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", "replace")[:300]
-            raise McpError(f"HTTP {exc.code}: {detail}") from exc
-        except Exception as exc:  # network, TLS, timeout
-            raise McpError(str(exc)) from exc
+                if response.will_close:
+                    # Server declined keep-alive; reconnect cleanly next call
+                    # instead of paying for a failed request first.
+                    self._conn.close()
+                    self._conn = None
+                break
+            except (OSError, HTTPException) as exc:  # stale keep-alive: retry once
+                self._conn.close()
+                self._conn = None
+                if attempt:
+                    raise McpError(str(exc)) from exc
+        if response.status >= 400:
+            raise McpError(f"HTTP {response.status}: {raw[:300]}")
+        self.session_id = response.headers.get("Mcp-Session-Id") or self.session_id
+        content_type = response.headers.get("Content-Type", "")
 
         if not raw.strip():
             return None
@@ -200,12 +211,32 @@ def _split_results(text: str) -> list[dict]:
     return results
 
 
+_LOCK = threading.RLock()
+_SESSION = None
+
+
+def _call(name: str, arguments: dict) -> str:
+    """Reuse one initialised MCP session (and its TLS connection) across calls."""
+    global _SESSION
+    with _LOCK:
+        for attempt in (0, 1):
+            if _SESSION is None:
+                session = McpSession()
+                session.initialize()
+                _SESSION = session
+            try:
+                return _SESSION.call(name, arguments)
+            except McpError:
+                _SESSION = None  # expired session: start over once
+                if attempt:
+                    raise
+
+
 def search(query: str, count: int = 5) -> dict:
-    with McpSession() as session:
-        raw = session.call(
-            "web_search_exa",
-            {"query": query, "numResults": max(1, min(int(count), 10))},
-        )
+    raw = _call(
+        "web_search_exa",
+        {"query": query, "numResults": max(1, min(int(count), 10))},
+    )
     return {"query": query, "results": _split_results(raw), "raw": raw}
 
 
@@ -213,11 +244,10 @@ def fetch(urls: list[str], max_chars: int = 3000) -> list[dict]:
     urls = [url for url in urls if url]
     if not urls:
         return []
-    with McpSession() as session:
-        raw = session.call(
-            "web_fetch_exa",
-            {"urls": urls, "maxCharacters": max(1, int(max_chars))},
-        )
+    raw = _call(
+        "web_fetch_exa",
+        {"urls": urls, "maxCharacters": max(1, int(max_chars))},
+    )
     pages = []
     for block in re.split(r"\n\s*---+\s*\n", raw):
         block = block.strip()
@@ -267,7 +297,7 @@ def _sources(data: dict) -> list[dict]:
     return sources
 
 
-def context_for(data: dict, budget: int = 7000) -> str:
+def context_for(data: dict, budget: int = 3500, per_result: int = 600) -> str:
     lines = [f"Web search results for: {data.get('query', '')}", ""]
     for index, result in enumerate((data.get("results") or [])[:8], 1):
         lines.append(f"[{index}] {result.get('title') or 'Untitled'}")
@@ -277,7 +307,7 @@ def context_for(data: dict, budget: int = 7000) -> str:
             lines.append(f"Published: {result['published']}")
         text = (result.get("text") or "").strip()
         if text:
-            lines.append(text[:1400])
+            lines.append(text[:per_result])
         lines.append("")
     if data.get("fetched"):
         lines.append("Fetched page content:")

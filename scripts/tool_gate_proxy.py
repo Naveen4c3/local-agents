@@ -13,6 +13,7 @@ endpoint, so it works the same in Jan and in `ai chat`.
 import json
 import re
 import sys
+import threading
 import time
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -276,6 +277,24 @@ def stream_model(system, user, model, emit, temperature=0.3, max_tokens=600):
     return "".join(parts)
 
 
+def warm_model(model):
+    """Start loading the model in the background so it overlaps the lookup."""
+    def run():
+        try:
+            connection = HTTPConnection(*UPSTREAM, timeout=120)
+            connection.request(
+                "POST", "/api/generate",
+                body=json.dumps({"model": model, "keep_alive": "10m"}),
+                headers={"Content-Type": "application/json"},
+            )
+            connection.getresponse().read()
+            connection.close()
+        except Exception:
+            pass
+
+    threading.Thread(target=run, daemon=True).start()
+
+
 def file_action(command, info):
     """Run /read, /ls, /find, /info and /mkdir deterministically."""
     import fnmatch
@@ -466,6 +485,7 @@ def run_internal(info, model):
             "inside one fenced code block. Do not ask questions or explain.",
             f"File name: {name}\nRequest: {info['request']}",
             model,
+            max_tokens=1600,
         )
         code = drop_echoed_header(extract_code(generated), name)
         if not code.strip():
@@ -483,7 +503,13 @@ def run_internal(info, model):
     if not os.path.isfile(path):
         return f"File not found: `{path}`. Use /write to create it."
     with open(path, "r", encoding="utf-8", errors="replace") as handle:
-        current = handle.read()[:20000]
+        current = handle.read()
+    if len(current) > 5000:
+        return (
+            f"`{path}` is {len(current)} characters. /edit rewrites the whole "
+            "file and a 4096-token context fits about 5000 characters of input "
+            "plus its rewrite. Split the file or raise the context."
+        )
     generated = ask_model(
         "You rewrite files. Apply the requested change to the file and output "
         "ONLY the complete updated file inside one fenced code block. The "
@@ -493,6 +519,7 @@ def run_internal(info, model):
         f"Requested change: {info['instruction']}",
         model,
         temperature=0.2,
+        max_tokens=1600,
     )
     code = drop_echoed_header(extract_code(generated), path)
     if not code.strip():
@@ -660,6 +687,7 @@ def filter_payload(raw):
 
 class Proxy(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    disable_nagle_algorithm = True
 
     def log_message(self, fmt, *args):
         return
@@ -780,6 +808,8 @@ class Proxy(BaseHTTPRequestHandler):
                     and rounds_after(messages, index) == 0
                 ):
                     model = parsed.get("model", "")
+                    if info["command"] in ("wiki", "web", "write", "edit"):
+                        warm_model(model)
                     sys.stderr.write(f"tool-gate /{info['command']} handled internally\n")
                     sys.stderr.flush()
                     if parsed.get("stream"):

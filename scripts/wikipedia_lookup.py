@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
+from functools import lru_cache
 from html.parser import HTMLParser
 from urllib.parse import quote, urljoin, urlencode
 from urllib.request import urlopen
@@ -304,7 +305,7 @@ def search_links(query):
         "content": CONTENT,
         "pattern": query,
         "format": "html",
-        "pageLength": "12",
+        "pageLength": "6",
     })
     search_html = fetch(search_url)
 
@@ -459,7 +460,7 @@ def lookup(query, excerpt_chars=EXCERPT_CHARS):
 
     pool = []
     seen = set()
-    for candidate in candidates[:3]:
+    for candidate in candidates[:2]:
         for item in search_links(candidate):
             if item["url"] in seen:
                 continue
@@ -489,6 +490,15 @@ def lookup(query, excerpt_chars=EXCERPT_CHARS):
     if not results:
         raise RuntimeError("No matching Wikipedia articles found for: " + query)
     return {"results": results, "topic": topic, "question": question}
+
+
+_lookup_uncached = lookup
+
+
+@lru_cache(maxsize=16)
+def lookup(query, excerpt_chars=EXCERPT_CHARS):
+    """Cache repeat/follow-up lookups; the proxy process is long-lived."""
+    return _lookup_uncached(query, excerpt_chars)
 
 
 def context_for(result, question="", budget=5600):
